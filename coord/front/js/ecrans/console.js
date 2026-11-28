@@ -10,7 +10,8 @@
  * assets/ et le pied de page de la console. */
 (function () {
   var FOURNISSEURS = [
-    ["mistral", "Mistral AI", "mistral.ai"],
+    ["mistral", "Mistral Raisonnement Textuel", "mistral.ai"],
+    ["mistral_codage", "Mistral Codage", "mistral.ai"],
     ["anthropic", "Anthropic", "PBC · anthropic.com"],
     ["openai", "OpenAI Raisonnement", "openai.com"],
     ["openai_codage", "OpenAI Codage", "openai.com"],
