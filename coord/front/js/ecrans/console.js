@@ -17,7 +17,8 @@
     ["deepseek", "DeepSeek", "deepseek.com"],
     ["zai", "Z.AI", "z.ai"],
     ["moonshot", "Moonshot Kimi", "moonshot.ai"],
-    ["groq", "Groq", "groq.com"]
+    ["groq", "Groq Codage", "groq.com"],
+    ["groq_raisonnement", "Groq Raisonnement", "groq.com"]
   ];
 
   function badgeEtat(etat) {

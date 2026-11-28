@@ -97,18 +97,19 @@ func (n niveauMoteurConf) etape(nom string) (etapeMoteurConf, bool) {
 }
 
 type moteursConf struct {
-	Mistral         fournisseurMoteurConf       `json:"mistral"`
-	Anthropic       fournisseurMoteurConf       `json:"anthropic"`
-	Openai          fournisseurMoteurConf       `json:"openai"`
-	Gemini          fournisseurMoteurConf       `json:"gemini"`
-	Deepseek        fournisseurMoteurConf       `json:"deepseek"`
-	Zai             fournisseurMoteurConf       `json:"zai"`
-	Moonshot        fournisseurMoteurConf       `json:"moonshot"`
-	Groq            fournisseurMoteurConf       `json:"groq"`
-	Niveaux         map[string]niveauMoteurConf `json:"niveaux"`
-	PlafondAppels   int                         `json:"plafond_appels"`
-	TimeoutCadrage  int                         `json:"timeout_cadrage"`
-	TimeoutDialogue int                         `json:"timeout_dialogue"`
+	Mistral          fournisseurMoteurConf       `json:"mistral"`
+	Anthropic        fournisseurMoteurConf       `json:"anthropic"`
+	Openai           fournisseurMoteurConf       `json:"openai"`
+	Gemini           fournisseurMoteurConf       `json:"gemini"`
+	Deepseek         fournisseurMoteurConf       `json:"deepseek"`
+	Zai              fournisseurMoteurConf       `json:"zai"`
+	Moonshot         fournisseurMoteurConf       `json:"moonshot"`
+	Groq             fournisseurMoteurConf       `json:"groq"`
+	GroqRaisonnement fournisseurMoteurConf       `json:"groq_raisonnement"`
+	Niveaux          map[string]niveauMoteurConf `json:"niveaux"`
+	PlafondAppels    int                         `json:"plafond_appels"`
+	TimeoutCadrage   int                         `json:"timeout_cadrage"`
+	TimeoutDialogue  int                         `json:"timeout_dialogue"`
 }
 
 // validerMoteurs : fail-closed au démarrage (main) et à chaque
@@ -152,14 +153,15 @@ func validerMoteurs(mc moteursConf) error {
 
 func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 	return map[string]fournisseurMoteurConf{
-		"mistral":   mc.Mistral,
-		"anthropic": mc.Anthropic,
-		"openai":    mc.Openai,
-		"gemini":    mc.Gemini,
-		"deepseek":  mc.Deepseek,
-		"zai":       mc.Zai,
-		"moonshot":  mc.Moonshot,
-		"groq":      mc.Groq,
+		"mistral":           mc.Mistral,
+		"anthropic":         mc.Anthropic,
+		"openai":            mc.Openai,
+		"gemini":            mc.Gemini,
+		"deepseek":          mc.Deepseek,
+		"zai":               mc.Zai,
+		"moonshot":          mc.Moonshot,
+		"groq":              mc.Groq,
+		"groq_raisonnement": mc.GroqRaisonnement,
 	}
 }
 
@@ -413,6 +415,10 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// M-COORD-API-GROQ-01 : API Groq OpenAI-compatible sous
 			// /openai/v1 (l'adaptateur commun ajoute /v1/..., d'où la
 			// base tronquée à /openai).
+			base = "https://api.groq.com/openai"
+		case "groq_raisonnement":
+			// M-COORD-API-GROQ-02 : même API Groq que "groq", entrée
+			// distincte pour la fonction raisonnement (gpt-oss-120b).
 			base = "https://api.groq.com/openai"
 		}
 	}

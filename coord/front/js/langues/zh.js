@@ -274,5 +274,6 @@ CoordLangues["zh"] = {
   "console.specialite.deepseek": "推理与数学、低价",
   "console.specialite.zai": "智能体与代码、成本最低",
   "console.specialite.moonshot": "代码智能体、长上下文",
-  "console.specialite.groq": "超快推理、低价"
+  "console.specialite.groq": "代码（Qwen）、低价",
+  "console.specialite.groq_raisonnement": "深度推理（GPT-OSS 120B）"
 };
