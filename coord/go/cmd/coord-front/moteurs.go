@@ -104,6 +104,7 @@ type moteursConf struct {
 	Deepseek        fournisseurMoteurConf       `json:"deepseek"`
 	Zai             fournisseurMoteurConf       `json:"zai"`
 	Moonshot        fournisseurMoteurConf       `json:"moonshot"`
+	Groq            fournisseurMoteurConf       `json:"groq"`
 	Niveaux         map[string]niveauMoteurConf `json:"niveaux"`
 	PlafondAppels   int                         `json:"plafond_appels"`
 	TimeoutCadrage  int                         `json:"timeout_cadrage"`
@@ -158,6 +159,7 @@ func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 		"deepseek":  mc.Deepseek,
 		"zai":       mc.Zai,
 		"moonshot":  mc.Moonshot,
+		"groq":      mc.Groq,
 	}
 }
 
@@ -407,6 +409,11 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// OpenAI-compatible sous /v1 (l'adaptateur commun ajoute
 			// /v1/chat/completions, Bearer).
 			base = "https://api.moonshot.ai"
+		case "groq":
+			// M-COORD-API-GROQ-01 : API Groq OpenAI-compatible sous
+			// /openai/v1 (l'adaptateur commun ajoute /v1/..., d'où la
+			// base tronquée à /openai).
+			base = "https://api.groq.com/openai"
 		}
 	}
 	timeout := regime.timeout(etape)
