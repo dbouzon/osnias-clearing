@@ -54,7 +54,7 @@ func TestServirPageRendue(t *testing.T) {
 	for _, attendu := range []string{
 		"<title>Engine — supervision des connecteurs IA | COORD by COORD</title>",
 		"Supervision des connecteurs IA",
-		"Total connecteurs : 15",
+		"Total connecteurs : 16",
 		"contenu-statique",
 		"COORD by COORD", // coquille (chrome, scripts, i18n)
 	} {

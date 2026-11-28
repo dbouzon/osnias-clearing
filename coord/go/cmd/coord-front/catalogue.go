@@ -146,6 +146,9 @@ func catalogueParDefaut() catalogueConf {
 		f("meta_codage", "Meta Codage", "dev.meta.ai", "codage",
 			"codage à volume élevé (Muse Ember)", "high-volume coding (Muse Ember)",
 			"Codieren in hohem Umfang (Muse Ember)", "codificación de alto volumen (Muse Ember)", "大批量编码（Muse Ember）"),
+		f("xai", "Grok", "x.ai", "generaliste",
+			"raisonnement et code, hallucinations minimales (Grok 4.7)", "reasoning and code, minimal hallucinations (Grok 4.7)",
+			"Denken und Code, minimale Halluzinationen (Grok 4.7)", "razonamiento y código, alucinaciones mínimas (Grok 4.7)", "推理与代码、极少幻觉（Grok 4.7）"),
 	}}
 }
 

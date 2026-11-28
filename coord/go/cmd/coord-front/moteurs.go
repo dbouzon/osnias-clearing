@@ -112,6 +112,7 @@ type moteursConf struct {
 	OpenaiCodage         fournisseurMoteurConf       `json:"openai_codage"`
 	Meta                 fournisseurMoteurConf       `json:"meta"`
 	MetaCodage           fournisseurMoteurConf       `json:"meta_codage"`
+	Xai                  fournisseurMoteurConf       `json:"xai"`
 	Niveaux              map[string]niveauMoteurConf `json:"niveaux"`
 	PlafondAppels        int                         `json:"plafond_appels"`
 	TimeoutCadrage       int                         `json:"timeout_cadrage"`
@@ -174,6 +175,7 @@ func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 		"mistral_codage":        mc.MistralCodage,
 		"meta":                  mc.Meta,
 		"meta_codage":           mc.MetaCodage,
+		"xai":                   mc.Xai,
 	}
 }
 
@@ -458,6 +460,11 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// M-COORD-API-META-01 : même API Meta que "meta", entrée
 			// distincte pour la fonction codage (muse-ember-1.0).
 			base = "https://api.meta.ai"
+		case "xai":
+			// M-COORD-API-XAI-01 : API Grok de xAI, nativement
+			// OpenAI-compatible (l'adaptateur commun ajoute
+			// /v1/chat/completions, Bearer). Généraliste grok-4.7.
+			base = "https://api.x.ai"
 		}
 	}
 	timeout := regime.timeout(etape)
