@@ -55,8 +55,8 @@ func TestRegimeCatalogueRepli(t *testing.T) {
 	g := &gateway{cheminConfig: fakeConfig}
 
 	c := g.regimeCatalogue()
-	if len(c.Connecteurs) != 13 || c.Connecteurs[0].Cle != "mistral" {
-		t.Fatalf("repli intégré attendu (13 fiches), reçu %d", len(c.Connecteurs))
+	if len(c.Connecteurs) != 15 || c.Connecteurs[0].Cle != "mistral" {
+		t.Fatalf("repli intégré attendu (15 fiches), reçu %d", len(c.Connecteurs))
 	}
 
 	valide := catalogueParDefaut()

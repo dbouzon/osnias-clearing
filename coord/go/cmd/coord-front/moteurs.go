@@ -110,6 +110,8 @@ type moteursConf struct {
 	Groq                 fournisseurMoteurConf       `json:"groq"`
 	GroqRaisonnement     fournisseurMoteurConf       `json:"groq_raisonnement"`
 	OpenaiCodage         fournisseurMoteurConf       `json:"openai_codage"`
+	Meta                 fournisseurMoteurConf       `json:"meta"`
+	MetaCodage           fournisseurMoteurConf       `json:"meta_codage"`
 	Niveaux              map[string]niveauMoteurConf `json:"niveaux"`
 	PlafondAppels        int                         `json:"plafond_appels"`
 	TimeoutCadrage       int                         `json:"timeout_cadrage"`
@@ -170,6 +172,8 @@ func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 		"groq_raisonnement":     mc.GroqRaisonnement,
 		"openai_codage":         mc.OpenaiCodage,
 		"mistral_codage":        mc.MistralCodage,
+		"meta":                  mc.Meta,
+		"meta_codage":           mc.MetaCodage,
 	}
 }
 
@@ -444,6 +448,16 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// M-COORD-API-MISTRAL-02 : même API Mistral que "mistral",
 			// entrée distincte pour la fonction codage (codestral-latest).
 			base = "https://api.mistral.ai"
+		case "meta":
+			// M-COORD-API-META-01 : Meta Model API (anciennement Llama
+			// API), nativement OpenAI-compatible (l'adaptateur commun
+			// ajoute /v1/chat/completions, Bearer). Entrée dédiée au
+			// raisonnement textuel (muse-spark-1.3).
+			base = "https://api.meta.ai"
+		case "meta_codage":
+			// M-COORD-API-META-01 : même API Meta que "meta", entrée
+			// distincte pour la fonction codage (muse-ember-1.0).
+			base = "https://api.meta.ai"
 		}
 	}
 	timeout := regime.timeout(etape)

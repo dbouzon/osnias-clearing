@@ -140,6 +140,12 @@ func catalogueParDefaut() catalogueConf {
 		f("groq_raisonnement", "Groq Raisonnement", "groq.com", "raisonnement",
 			"raisonnement profond (GPT-OSS 120B)", "deep reasoning (GPT-OSS 120B)",
 			"tiefes Denken (GPT-OSS 120B)", "razonamiento profundo (GPT-OSS 120B)", "深度推理（GPT-OSS 120B）"),
+		f("meta", "Meta Raisonnement Textuel", "dev.meta.ai", "raisonnement",
+			"raisonnement textuel et codage agentique (Muse Spark)", "textual reasoning and agentic coding (Muse Spark)",
+			"sprachliches Denken und agentives Codieren (Muse Spark)", "razonamiento textual y codificación agéntica (Muse Spark)", "文本推理与智能体编码（Muse Spark）"),
+		f("meta_codage", "Meta Codage", "dev.meta.ai", "codage",
+			"codage à volume élevé (Muse Ember)", "high-volume coding (Muse Ember)",
+			"Codieren in hohem Umfang (Muse Ember)", "codificación de alto volumen (Muse Ember)", "大批量编码（Muse Ember）"),
 	}}
 }
 

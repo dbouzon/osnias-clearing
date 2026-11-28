@@ -392,7 +392,7 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 	// M-COORD-API-PING-01 : ping serveur (TCP+TLS) des fournisseurs,
 	// mesuré EN PARALLÈLE au moment de la requête. Sans requête API,
 	// sans jeton, sans clé : aucune dépense. -1 = échec/timeout.
-	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot", "groq", "groq_raisonnement", "openai_codage", "mistral_codage", "deepseek_raisonnement", "deepseek_codage"}
+	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot", "groq", "groq_raisonnement", "openai_codage", "mistral_codage", "deepseek_raisonnement", "deepseek_codage", "meta", "meta_codage"}
 	pings := map[string]int64{}
 	var muPing sync.Mutex
 	var wgPing sync.WaitGroup
@@ -843,6 +843,13 @@ func baseFournisseur(nom string, f fournisseurMoteurConf) string {
 		return "https://api.openai.com"
 	case "anthropic":
 		return "https://api.anthropic.com"
+	case "meta":
+		// M-COORD-API-META-01 : Meta Model API, OpenAI-compatible
+		// (l'adaptateur commun ajoute /v1/models et /v1/chat/completions).
+		return "https://api.meta.ai"
+	case "meta_codage":
+		// M-COORD-API-META-01 : même endpoint Meta que "meta".
+		return "https://api.meta.ai"
 	}
 	return ""
 }
