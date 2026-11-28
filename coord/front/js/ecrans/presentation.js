@@ -52,7 +52,7 @@
     /* Appel à l'action vers le parcours démo. */
     var cta = Coord.el("div", "cta-zone");
     cta.appendChild(Coord.bouton("presentation.cta", function () {
-      Coord.naviguer("#/accueil");
+      Coord.naviguer("/accueil");
     }, "principal"));
     cta.appendChild(Coord.el("p", "aide", "presentation.ctaAide"));
     contenu.appendChild(cta);

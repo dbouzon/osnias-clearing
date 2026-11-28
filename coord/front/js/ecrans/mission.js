@@ -204,7 +204,7 @@
         messageDirecteur(Coord.t("dlg.directeur") + " (" + Coord.t(r.action === "QUESTION" ? "dlg.question" : "dlg.clarification") + ")", r.contenu || "");
       } else if (r.action === "PROPOSITION_ORDRE") {
         evenementBinome("PROPOSITION_ORDRE");
-        Coord.naviguer("#/mission/" + encodeURIComponent(id));
+        Coord.naviguer("/mission/" + encodeURIComponent(id));
       } else if (r.action === "VERDICT") {
         messageDirecteur(Coord.t("dlg.directeur"), r.verdict || "");
       }
@@ -431,7 +431,7 @@
           actions.appendChild(Coord.bouton("export.relancer", async function () {
             const relance = await Coord.requete("POST", "/api/drive/export/" + encodeURIComponent(id));
             if (relance.statut === 200 && relance.donnees && relance.donnees.export_sortie) {
-              Coord.naviguer("#/mission/" + encodeURIComponent(id));
+              Coord.naviguer("/mission/" + encodeURIComponent(id));
             }
           }));
           section.appendChild(actions);
@@ -475,7 +475,7 @@
           contenu.textContent = "";
           await afficher(contenu, id, true);
         }, "principal"));
-        actions.appendChild(Coord.bouton("app.retour", function () { Coord.naviguer("#/accueil"); }));
+        actions.appendChild(Coord.bouton("app.retour", function () { Coord.naviguer("/accueil"); }));
         contenu.appendChild(actions);
         return;
       }

@@ -396,7 +396,7 @@
         Coord.messageErreur(erreur, rDialogue.donnees && rDialogue.donnees.motif ? rDialogue.donnees.motif : "app.erreurReseau");
         return;
       }
-      Coord.naviguer("#/mission/" + encodeURIComponent(nom));
+      Coord.naviguer("/mission/" + encodeURIComponent(nom));
     }, "principal"));
   }
   Coord.ecrans.creation = afficher;

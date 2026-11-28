@@ -31,7 +31,7 @@
     aside.textContent = "";
     aside.appendChild(Coord.bouton("ui.nouvelleMission", function () {
       fermer(); /* mobile : replier avant de naviguer */
-      Coord.naviguer("#/creation");
+      Coord.naviguer("/creation");
     }, "principal bloc"));
 
     const resultat = await chargerMissions();
@@ -65,7 +65,7 @@
       boutonMission.appendChild(libelle);
       boutonMission.addEventListener("click", function () {
         fermer();
-        Coord.naviguer("#/mission/" + encodeURIComponent(p.id));
+        Coord.naviguer("/mission/" + encodeURIComponent(p.id));
       });
       li.appendChild(boutonMission);
       liste.appendChild(li);

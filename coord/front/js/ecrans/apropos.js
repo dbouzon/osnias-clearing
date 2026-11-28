@@ -21,7 +21,7 @@
     contenu.appendChild(Coord.el("p", null, "apropos.tracabiliteTexte"));
 
     contenu.appendChild(Coord.bouton("apropos.retour", function () {
-      Coord.naviguer("#/presentation");
+      Coord.naviguer("/presentation");
     }));
   }
   Coord.ecrans.apropos = afficher;

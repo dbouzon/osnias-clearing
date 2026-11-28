@@ -207,8 +207,10 @@ func (g *gateway) routes() http.Handler {
 	mux.HandleFunc("/api/projets", g.apiProjets)
 	mux.HandleFunc("/api/projets/", g.apiProjets)
 	// Le front statique en dernier : tout chemin non-API reconnu
-	// (index.html inclus, servi par FileServer à la racine).
-	mux.Handle("/", http.FileServer(http.Dir(g.frontDir)))
+	// M-COORD-SEO-01 : routes SPA (History API) servies par servirFront
+	// (index.html pour les navigateurs, HTML rendu pour les crawlers) ;
+	// fichiers statiques inchangés (assets, robots.txt, sitemap.xml).
+	mux.HandleFunc("/", g.servirFront)
 	return mux
 }
 
