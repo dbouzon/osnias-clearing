@@ -268,7 +268,7 @@ CoordLangues["es"] = {
   "console.specialite.anthropic": "redacción, razonamiento largo, seguridad",
   "console.specialite.openai": "razonamiento de vanguardia (familia Sol)",
   "console.specialite.gemini": "contexto muy largo, multimodal",
-  "console.specialite.deepseek": "razonamiento y matemáticas, precios bajos",
+  "console.specialite.deepseek": "rápido, coste mínimo (Flash)",
   "console.specialite.zai": "agentes y código, coste mínimo",
   "console.specialite.moonshot": "agentes de código, contexto largo",
   "console.specialite.groq": "codificación (Qwen), precios bajos",
@@ -283,5 +283,7 @@ CoordLangues["es"] = {
   "console.type.raisonnement": "Conector de razonamiento textual",
   "console.type.codage": "Conector de codificación",
   "console.type.generaliste": "Conector generalista",
-  "console.specialite.mistral_codage": "codificación (Codestral)"
+  "console.specialite.mistral_codage": "codificación (Codestral)",
+  "console.specialite.deepseek_raisonnement": "razonamiento y matemáticas (V4 Pro)",
+  "console.specialite.deepseek_codage": "codificación (Flash)"
 };

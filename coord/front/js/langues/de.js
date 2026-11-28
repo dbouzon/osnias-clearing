@@ -268,7 +268,7 @@ CoordLangues["de"] = {
   "console.specialite.anthropic": "Textqualität, langes Denken, Sicherheit",
   "console.specialite.openai": "Spitzendenken (Sol-Familie)",
   "console.specialite.gemini": "sehr langer Kontext, multimodal",
-  "console.specialite.deepseek": "Schlussfolgern und Mathematik, niedrige Preise",
+  "console.specialite.deepseek": "schnell, minimale Kosten (Flash)",
   "console.specialite.zai": "Agenten und Code, günstigster Preis",
   "console.specialite.moonshot": "Code-Agenten, langer Kontext",
   "console.specialite.groq": "Codieren (Qwen), niedrige Preise",
@@ -283,5 +283,7 @@ CoordLangues["de"] = {
   "console.type.raisonnement": "Konnektor: sprachliches Denken",
   "console.type.codage": "Konnektor: Codieren",
   "console.type.generaliste": "Konnektor: Generalist",
-  "console.specialite.mistral_codage": "Codieren (Codestral)"
+  "console.specialite.mistral_codage": "Codieren (Codestral)",
+  "console.specialite.deepseek_raisonnement": "Denken und Mathematik (V4 Pro)",
+  "console.specialite.deepseek_codage": "Codieren (Flash)"
 };

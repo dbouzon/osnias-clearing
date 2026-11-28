@@ -97,21 +97,23 @@ func (n niveauMoteurConf) etape(nom string) (etapeMoteurConf, bool) {
 }
 
 type moteursConf struct {
-	Mistral          fournisseurMoteurConf       `json:"mistral"`
-	MistralCodage    fournisseurMoteurConf       `json:"mistral_codage"`
-	Anthropic        fournisseurMoteurConf       `json:"anthropic"`
-	Openai           fournisseurMoteurConf       `json:"openai"`
-	Gemini           fournisseurMoteurConf       `json:"gemini"`
-	Deepseek         fournisseurMoteurConf       `json:"deepseek"`
-	Zai              fournisseurMoteurConf       `json:"zai"`
-	Moonshot         fournisseurMoteurConf       `json:"moonshot"`
-	Groq             fournisseurMoteurConf       `json:"groq"`
-	GroqRaisonnement fournisseurMoteurConf       `json:"groq_raisonnement"`
-	OpenaiCodage     fournisseurMoteurConf       `json:"openai_codage"`
-	Niveaux          map[string]niveauMoteurConf `json:"niveaux"`
-	PlafondAppels    int                         `json:"plafond_appels"`
-	TimeoutCadrage   int                         `json:"timeout_cadrage"`
-	TimeoutDialogue  int                         `json:"timeout_dialogue"`
+	Mistral              fournisseurMoteurConf       `json:"mistral"`
+	MistralCodage        fournisseurMoteurConf       `json:"mistral_codage"`
+	Anthropic            fournisseurMoteurConf       `json:"anthropic"`
+	Openai               fournisseurMoteurConf       `json:"openai"`
+	Gemini               fournisseurMoteurConf       `json:"gemini"`
+	Deepseek             fournisseurMoteurConf       `json:"deepseek"`
+	DeepseekRaisonnement fournisseurMoteurConf       `json:"deepseek_raisonnement"`
+	DeepseekCodage       fournisseurMoteurConf       `json:"deepseek_codage"`
+	Zai                  fournisseurMoteurConf       `json:"zai"`
+	Moonshot             fournisseurMoteurConf       `json:"moonshot"`
+	Groq                 fournisseurMoteurConf       `json:"groq"`
+	GroqRaisonnement     fournisseurMoteurConf       `json:"groq_raisonnement"`
+	OpenaiCodage         fournisseurMoteurConf       `json:"openai_codage"`
+	Niveaux              map[string]niveauMoteurConf `json:"niveaux"`
+	PlafondAppels        int                         `json:"plafond_appels"`
+	TimeoutCadrage       int                         `json:"timeout_cadrage"`
+	TimeoutDialogue      int                         `json:"timeout_dialogue"`
 }
 
 // validerMoteurs : fail-closed au démarrage (main) et à chaque
@@ -155,17 +157,19 @@ func validerMoteurs(mc moteursConf) error {
 
 func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 	return map[string]fournisseurMoteurConf{
-		"mistral":           mc.Mistral,
-		"anthropic":         mc.Anthropic,
-		"openai":            mc.Openai,
-		"gemini":            mc.Gemini,
-		"deepseek":          mc.Deepseek,
-		"zai":               mc.Zai,
-		"moonshot":          mc.Moonshot,
-		"groq":              mc.Groq,
-		"groq_raisonnement": mc.GroqRaisonnement,
-		"openai_codage":     mc.OpenaiCodage,
-		"mistral_codage":    mc.MistralCodage,
+		"mistral":               mc.Mistral,
+		"anthropic":             mc.Anthropic,
+		"openai":                mc.Openai,
+		"gemini":                mc.Gemini,
+		"deepseek":              mc.Deepseek,
+		"deepseek_raisonnement": mc.DeepseekRaisonnement,
+		"deepseek_codage":       mc.DeepseekCodage,
+		"zai":                   mc.Zai,
+		"moonshot":              mc.Moonshot,
+		"groq":                  mc.Groq,
+		"groq_raisonnement":     mc.GroqRaisonnement,
+		"openai_codage":         mc.OpenaiCodage,
+		"mistral_codage":        mc.MistralCodage,
 	}
 }
 
@@ -404,6 +408,14 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 		case "deepseek":
 			// M-COORD-API-DEEPSEEK-01 : API nativement OpenAI-compatible
 			// (l'adaptateur commun ajoute /v1/chat/completions, Bearer).
+			base = "https://api.deepseek.com"
+		case "deepseek_raisonnement":
+			// M-COORD-API-DEEPSEEK-02 : même API DeepSeek que "deepseek",
+			// entrée dédiée au raisonnement (deepseek-v4-pro).
+			base = "https://api.deepseek.com"
+		case "deepseek_codage":
+			// M-COORD-API-DEEPSEEK-02 : même API DeepSeek que "deepseek",
+			// entrée dédiée au codage (deepseek-flash), étiquette métier.
 			base = "https://api.deepseek.com"
 		case "zai":
 			// M-COORD-API-ZAI-01 : API OpenAI-compatible de Z.AI (GLM),

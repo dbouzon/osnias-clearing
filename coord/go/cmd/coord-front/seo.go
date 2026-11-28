@@ -4,6 +4,7 @@ import (
 	"html"
 	"net/http"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
@@ -120,7 +121,9 @@ var connecteursCrawler = []struct {
 	{"openai", "OpenAI Raisonnement", "raisonnement", "raisonnement de pointe (famille Sol)"},
 	{"openai_codage", "OpenAI Codage", "codage", "codage (GPT-5.3 Codex)"},
 	{"gemini", "Google Gemini", "généraliste", "contexte très long, multimodal"},
-	{"deepseek", "DeepSeek", "généraliste", "raisonnement et mathématiques, prix bas"},
+	{"deepseek", "DeepSeek Flash", "généraliste", "rapide, coût minimal (Flash)"},
+	{"deepseek_raisonnement", "DeepSeek Raisonnement", "raisonnement", "raisonnement et mathématiques (V4 Pro)"},
+	{"deepseek_codage", "DeepSeek Codage", "codage", "codage (Flash)"},
 	{"zai", "Z.AI", "codage", "agents et code, coût minimal"},
 	{"moonshot", "Moonshot Kimi", "codage", "agents de code, contexte long"},
 	{"groq", "Groq Codage", "codage", "codage (Qwen), prix bas"},
@@ -136,7 +139,9 @@ func (g *gateway) pageEngine() pageCrawler {
 	var b strings.Builder
 	nRaisonnement, nCodage, nGeneraliste := 0, 0, 0
 	b.WriteString("<h1>Supervision des connecteurs IA</h1>")
-	b.WriteString("<p>Les 11 connecteurs (API LLM) du binôme COORD, classés par métier : ")
+	total := len(connecteursCrawler)
+	fmtTotal := strconv.Itoa(total)
+	b.WriteString("<p>Les " + fmtTotal + " connecteurs (API LLM) du binôme COORD, classés par métier : ")
 	b.WriteString("raisonnement textuel, codage, généraliste.</p><ul>")
 	for _, c := range connecteursCrawler {
 		f := fournisseurs[c.cle]
@@ -157,18 +162,14 @@ func (g *gateway) pageEngine() pageCrawler {
 			", activée : " + actif + "</li>")
 	}
 	b.WriteString("</ul>")
-	b.WriteString("<p>Total connecteurs : 11 — connecteurs raisonnement : " +
-		itoa(nRaisonnement) + " — connecteurs codage : " + itoa(nCodage) +
-		" — connecteurs généralistes : " + itoa(nGeneraliste) + ".</p>")
+	b.WriteString("<p>Total connecteurs : " + fmtTotal + " — connecteurs raisonnement : " +
+		strconv.Itoa(nRaisonnement) + " — connecteurs codage : " + strconv.Itoa(nCodage) +
+		" — connecteurs généralistes : " + strconv.Itoa(nGeneraliste) + ".</p>")
 	return pageCrawler{
 		titre:       "Engine — supervision des connecteurs IA | COORD by COORD",
 		description: "Les 11 connecteurs IA de COORD (Mistral, OpenAI, Anthropic, Gemini, DeepSeek, Z.AI, Moonshot, Groq) par métier : raisonnement textuel, codage, généraliste. État d'activation en direct.",
 		contenu:     b.String(),
 	}
-}
-
-func itoa(n int) string {
-	return string(rune('0' + n)) // compteurs < 10 ; total écrit en clair
 }
 
 // servirPageCrawler : page HTML complète, autonome et indexable.
