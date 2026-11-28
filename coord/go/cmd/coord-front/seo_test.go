@@ -56,8 +56,8 @@ func TestServirFrontCrawler(t *testing.T) {
 	if !strings.Contains(corps, "Supervision des connecteurs IA") {
 		t.Fatal("la page crawler Engine doit porter le titre de la section")
 	}
-	if !strings.Contains(corps, "Total connecteurs : 11") {
-		t.Fatal("la page crawler Engine doit lister les 11 connecteurs")
+	if !strings.Contains(corps, "Total connecteurs : 13") {
+		t.Fatal("la page crawler Engine doit lister les 13 connecteurs")
 	}
 	if strings.Contains(corps, "cleMoteurNonRenseignee") {
 		t.Fatal("aucune clé ne doit apparaître dans le HTML crawler")

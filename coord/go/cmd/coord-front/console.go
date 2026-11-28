@@ -388,7 +388,7 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 	// M-COORD-API-PING-01 : ping serveur (TCP+TLS) des fournisseurs,
 	// mesuré EN PARALLÈLE au moment de la requête. Sans requête API,
 	// sans jeton, sans clé : aucune dépense. -1 = échec/timeout.
-	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot", "groq", "groq_raisonnement", "openai_codage", "mistral_codage"}
+	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot", "groq", "groq_raisonnement", "openai_codage", "mistral_codage", "deepseek_raisonnement", "deepseek_codage"}
 	pings := map[string]int64{}
 	var muPing sync.Mutex
 	var wgPing sync.WaitGroup
@@ -806,6 +806,12 @@ func baseFournisseur(nom string, f fournisseurMoteurConf) string {
 	case "gemini":
 		return "https://generativelanguage.googleapis.com/v1beta/openai"
 	case "deepseek":
+		return "https://api.deepseek.com"
+	case "deepseek_raisonnement":
+		// M-COORD-API-DEEPSEEK-02 : même endpoint que "deepseek".
+		return "https://api.deepseek.com"
+	case "deepseek_codage":
+		// M-COORD-API-DEEPSEEK-02 : même endpoint que "deepseek".
 		return "https://api.deepseek.com"
 	case "zai":
 		// M-COORD-API-ZAI-01 : racine /api/paas/v4 de Z.AI (chemins
