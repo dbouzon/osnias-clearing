@@ -23,6 +23,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"time"
 )
 
 func configTest(comptes ...compteConf) config {
@@ -733,5 +734,52 @@ func TestVerifierDossiers(t *testing.T) {
 	if s, m, _ := bob.req(t, "POST", "/api/drive/verifier",
 		map[string]any{"dossier_entree": "entree-ok", "dossier_sortie": "sortie-ok"}); s != 403 {
 		t.Fatalf("écriture désactivée : attendu 403, reçu %d %v", s, m)
+	}
+}
+
+// TestLimiteConnexions (M-COORD-ENGINE-12) : plafond de connexions
+// simultanées. Au-delà du sémaphore : 503 LIMITE_CONNEXIONS immédiat
+// (aucune attente) ; libération : la requête suivante repasse.
+func TestLimiteConnexions(t *testing.T) {
+	g := &gateway{sem: make(chan struct{}, 2)}
+	bloque := make(chan struct{})
+	h := g.limiterConnexions(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		<-bloque // tenir la connexion ouverte
+		w.WriteHeader(http.StatusOK)
+	}))
+	// Deux requêtes en vol : occupent le sémaphore.
+	for i := 0; i < 2; i++ {
+		go h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("GET", "/api/sante", nil))
+	}
+	// Laisser les deux entrées s'installer.
+	for g.activesConn.Load() < 2 {
+		time.Sleep(time.Millisecond)
+	}
+	// Troisième : refus immédiat, LIMITE_CONNEXIONS.
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest("GET", "/api/sante", nil))
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("attendu 503 au-delà du plafond, reçu %d", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), "LIMITE_CONNEXIONS") {
+		t.Fatalf("motif LIMITE_CONNEXIONS absent : %s", rec.Body.String())
+	}
+	if rec.Header().Get("Retry-After") == "" {
+		t.Fatal("Retry-After attendu sur le refus")
+	}
+	// Libérer : les deux requêtes se ferment, le sémaphore se vide.
+	close(bloque)
+	deadline := time.Now().Add(5 * time.Second)
+	for g.activesConn.Load() != 0 && time.Now().Before(deadline) {
+		time.Sleep(time.Millisecond)
+	}
+	if g.activesConn.Load() != 0 {
+		t.Fatal("le sémaphore ne se vide pas après libération")
+	}
+	// La requête suivante doit repasser.
+	rec2 := httptest.NewRecorder()
+	h.ServeHTTP(rec2, httptest.NewRequest("GET", "/api/sante", nil))
+	if rec2.Code != http.StatusOK {
+		t.Fatalf("attendu 200 après libération, reçu %d", rec2.Code)
 	}
 }

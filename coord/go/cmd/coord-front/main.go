@@ -32,8 +32,10 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -123,6 +125,34 @@ type gateway struct {
 	// tests et garde-rythme, en mémoire, jamais persisté).
 	muConsole          sync.Mutex
 	consoleEtatServeur *etatConsole
+
+	// M-COORD-ENGINE-12 : plafond technique de connexions
+	// simultanées (décision du pilote : 1000 par défaut, mou
+	// partout). Sémaphore de capacité N ; au-delà, refus 503
+	// immédiat, jamais de file d'attente indéfinie.
+	sem         chan struct{}
+	activesConn atomic.Int64
+}
+
+// limiteConnexionsParDefaut : décision du pilote du 28/11/2026
+// (spec dimensionnement Drive : capacité nominale 500-1000 clients).
+const limiteConnexionsParDefaut = 1000
+
+// limiteConnexions : plafond armé au démarrage. Variable
+// COORD_LIMITE_CONNEXIONS prioritaire (bornée 1..65535, fail-closed),
+// sinon valeur par défaut 1000.
+func limiteConnexions() int {
+	if v := strings.TrimSpace(os.Getenv("COORD_LIMITE_CONNEXIONS")); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil || n < 1 {
+			log.Fatal("coord-front : COORD_LIMITE_CONNEXIONS invalide : ", v)
+		}
+		if n > 65535 {
+			n = 65535
+		}
+		return n
+	}
+	return limiteConnexionsParDefaut
 }
 
 func newGateway(cfg config, frontDir, dirConfig string) *gateway {
@@ -156,6 +186,7 @@ func newGateway(cfg config, frontDir, dirConfig string) *gateway {
 		compteurs:     nouveauxCompteursMoteurs(),
 		cheminJournal: filepath.Join(dirConfig, journalMoteurFichier),
 		cheminTests:   filepath.Join(dirConfig, testsMoteurFichier),
+		sem:           make(chan struct{}, limiteConnexions()),
 	}
 	for _, c := range cfg.Comptes {
 		if c.Demo {
@@ -218,11 +249,41 @@ func (g *gateway) routes() http.Handler {
 	// (index.html pour les navigateurs, HTML rendu pour les crawlers) ;
 	// fichiers statiques inchangés (assets, robots.txt, sitemap.xml).
 	mux.HandleFunc("/", g.servirFront)
-	return mux
+	// M-COORD-ENGINE-12 : garde-fou global — au plus N requêtes en
+	// vol sur TOUTES les routes (API + front). Au-delà : 503 JSON
+	// immédiat (aucune attente), release garanti par defer.
+	return g.limiterConnexions(mux)
+}
+
+// limiterConnexions : enveloppe le routeur d'un sémaphore de
+// capacité. Requis avant toute écriture de réponse.
+func (g *gateway) limiterConnexions(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		select {
+		case g.sem <- struct{}{}:
+			g.activesConn.Add(1)
+			defer func() {
+				<-g.sem
+				g.activesConn.Add(-1)
+			}()
+			h.ServeHTTP(w, r)
+		default:
+			// Refus propre et immédiat : le client sait qu'il
+			// doit réessayer (Retry-After: 1).
+			w.Header().Set("Retry-After", "1")
+			repondreJSON(w, http.StatusServiceUnavailable,
+				map[string]any{"erreur": "LIMITE_CONNEXIONS",
+					"detail": "plafond de connexions simultanées atteint"})
+		}
+	})
 }
 
 func (g *gateway) servirSante(w http.ResponseWriter, r *http.Request) {
-	repondreJSON(w, http.StatusOK, map[string]any{"etat": "ok"})
+	// M-COORD-ENGINE-12 : charge et plafond exposés pour la
+	// surveillance (le garde-fou lui-même est inconditionnel).
+	repondreJSON(w, http.StatusOK, map[string]any{"etat": "ok",
+		"connexions_actives": g.activesConn.Load(),
+		"limite_connexions":  cap(g.sem)})
 }
 
 // listerComptes : expose UNIQUEMENT les noms publics des comptes
