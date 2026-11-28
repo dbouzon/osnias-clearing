@@ -131,9 +131,9 @@ func catalogueParDefaut() catalogueConf {
 		f("zai", "Z.AI", "z.ai", "codage",
 			"agents et code, coût minimal", "agents and code, minimal cost",
 			"Agenten und Code, minimale Kosten", "agentes y código, coste mínimo", "智能体与代码、低成本"),
-		f("moonshot", "Moonshot Kimi", "moonshot.ai", "codage",
-			"agents de code, contexte long", "code agents, long context",
-			"Code-Agenten, langer Kontext", "agentes de código, contexto largo", "代码智能体、长上下文"),
+		f("moonshot", "Moonshot Kimi", "moonshot.ai", "generaliste",
+			"agents de code, raisonnement, contexte long", "code agents, reasoning, long context",
+			"Code-Agenten, Denken, langer Kontext", "agentes de código, razonamiento, contexto largo", "代码智能体、推理、长上下文"),
 		f("groq", "Groq Codage", "groq.com", "codage",
 			"codage (Qwen), prix bas", "coding (Qwen), low pricing",
 			"Codieren (Qwen), niedrige Preise", "codificación (Qwen), precio bajo", "代码（Qwen）、低价"),
@@ -146,6 +146,9 @@ func catalogueParDefaut() catalogueConf {
 		f("meta_codage", "Meta Codage", "dev.meta.ai", "codage",
 			"codage à volume élevé (Muse Ember)", "high-volume coding (Muse Ember)",
 			"Codieren in hohem Umfang (Muse Ember)", "codificación de alto volumen (Muse Ember)", "大批量编码（Muse Ember）"),
+		f("xai", "Grok", "x.ai", "generaliste",
+			"raisonnement et code, hallucinations minimales (Grok 4.7)", "reasoning and code, minimal hallucinations (Grok 4.7)",
+			"Denken und Code, minimale Halluzinationen (Grok 4.7)", "razonamiento y código, alucinaciones mínimas (Grok 4.7)", "推理与代码、极少幻觉（Grok 4.7）"),
 	}}
 }
 
