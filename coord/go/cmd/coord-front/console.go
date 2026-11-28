@@ -34,10 +34,13 @@ package main
 
 import (
 	"crypto/sha256"
+	"crypto/tls"
 	"encoding/hex"
 	"encoding/json"
 	"io"
+	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"sort"
 	"strings"
@@ -50,6 +53,7 @@ const (
 	testsMoteurConservation = 90 * 24 * time.Hour
 	missionTestAPI          = "__test_api__"
 	consoleRythmeMax        = 10 // tests/minute/console
+	pingServeurTimeout      = 1500 * time.Millisecond
 )
 
 // consoleConf : section "console" de gateway.json (fail-closed :
@@ -358,7 +362,8 @@ func (g *gateway) agregerJetons(periode string) ([]agregatMoteur, []agregatMoteu
 }
 
 // -------------------------------------------------------------------
-// GET /api/console/etat — aucune dépense, aucun appel fournisseur.
+// GET /api/console/etat — aucune dépense, aucun appel API fournisseur
+// (M-COORD-API-PING-01 : ping TCP+TLS serveur, sans requête ni clé).
 // -------------------------------------------------------------------
 
 func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
@@ -380,8 +385,27 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 	fournisseurs := regime.fournisseurs()
 	tests := g.lireTests()
 
+	// M-COORD-API-PING-01 : ping serveur (TCP+TLS) des fournisseurs,
+	// mesuré EN PARALLÈLE au moment de la requête. Sans requête API,
+	// sans jeton, sans clé : aucune dépense. -1 = échec/timeout.
+	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot"}
+	pings := map[string]int64{}
+	var muPing sync.Mutex
+	var wgPing sync.WaitGroup
+	for _, nom := range nomsMoteurs {
+		wgPing.Add(1)
+		go func(n string, f fournisseurMoteurConf) {
+			defer wgPing.Done()
+			ms := pingServeur(n, f)
+			muPing.Lock()
+			pings[n] = ms
+			muPing.Unlock()
+		}(nom, fournisseurs[nom])
+	}
+	wgPing.Wait()
+
 	cartes := []map[string]any{}
-	for _, nom := range []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot"} {
+	for _, nom := range nomsMoteurs {
 		f := fournisseurs[nom]
 		modele := premierModeleFournisseur(regime, nom)
 		carte := map[string]any{
@@ -391,6 +415,7 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 			"cle_presente": strings.TrimSpace(f.CleAPI) != "" && strings.TrimSpace(f.CleAPI) != cleMoteurNonRenseignee,
 			"modele_teste": modele,
 			"contrat":      contratAffichable(console.Contrats[nom]),
+			"ping_ms":      pings[nom],
 		}
 		dernier, valide, etat := dernierTestValide(tests, nom, f, modele, console.fraicheur())
 		carte["etat"] = etat
@@ -598,6 +623,33 @@ func (g *gateway) consoleTest(w http.ResponseWriter, r *http.Request) {
 		resultat = g.testReel(regime, corps.Fournisseur, f, modele, console)
 	}
 	repondreJSON(w, http.StatusOK, resultat)
+}
+
+// pingServeur : TCP+TLS vers le host de l'endpoint du fournisseur
+// (poignée de main complète, SANS requête HTTP) : aucune dépense,
+// aucune clé, aucun jeton. -1 si échec (DNS, réseau, timeout).
+func pingServeur(nom string, f fournisseurMoteurConf) int64 {
+	base := baseFournisseur(nom, f)
+	if base == "" {
+		return -1
+	}
+	u, err := url.Parse(base)
+	if err != nil || u.Hostname() == "" {
+		return -1
+	}
+	host := u.Hostname()
+	port := u.Port()
+	if port == "" {
+		port = "443"
+	}
+	debut := time.Now()
+	d := &net.Dialer{Timeout: pingServeurTimeout}
+	conn, err := tls.DialWithDialer(d, "tcp", net.JoinHostPort(host, port), &tls.Config{ServerName: host})
+	if err != nil {
+		return -1
+	}
+	_ = conn.Close()
+	return time.Since(debut).Milliseconds()
 }
 
 // testDispo : GET des modèles du fournisseur, 0 jeton facturable.

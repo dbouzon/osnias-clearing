@@ -148,6 +148,10 @@
     corps.appendChild(ligne(Coord.t("console.modeleTeste"), carte.modele_teste || "—"));
     corps.appendChild(ligne(Coord.t("console.version"),
       versionRetournee(etat, carte) || Coord.t("console.versionNonCommuniquee")));
+    /* M-COORD-API-PING-01 : ping serveur TCP+TLS mesuré par le
+     * backend au moment de la requête (— si échec). */
+    corps.appendChild(ligne(Coord.t("console.pingServeur"),
+      typeof carte.ping_ms === "number" && carte.ping_ms >= 0 ? carte.ping_ms + " ms" : "—"));
     corps.appendChild(ligne(Coord.t("console.active"),
       carte.active ? Coord.t("console.oui") : Coord.t("console.non") +
       (carte.cle_presente ? "" : " (" + Coord.t("console.cleAbsente") + ")")));
@@ -258,17 +262,19 @@
       etat.fournisseurs.forEach(function (c) { noms[c.fournisseur] = c; });
       var charges = {};
       (etat.jetons_missions || []).forEach(function (a) { charges[a.moteur] = a; });
-      /* M-COORD-ENGINE-05 (restauré M-COORD-ENGINE-09) : classement du
-       * plus rapide au plus lent (décision du pilote) ; moteurs sans
-       * appel réel de la période en fin de liste, tri alphabétique
-       * stable. */
+      /* M-COORD-API-PING-01 (décision du pilote) : classement par
+       * ping serveur (TCP+TLS, mesuré côté backend) croissant ;
+       * fournisseurs sans ping en fin de liste, tri alphabétique
+       * stable. Le badge de charge reste fondé sur la latence des
+       * appels réels. */
       var tries = FOURNISSEURS.slice().sort(function (a, b) {
-        var la = latenceMoyenne(charges[a[0]]);
-        var lb = latenceMoyenne(charges[b[0]]);
-        if (la === null && lb === null) { return a[0] < b[0] ? -1 : 1; }
-        if (la === null) { return 1; }
-        if (lb === null) { return -1; }
-        return la - lb;
+        var ca = noms[a[0]], cb = noms[b[0]];
+        var pa = ca && typeof ca.ping_ms === "number" && ca.ping_ms >= 0 ? ca.ping_ms : null;
+        var pb = cb && typeof cb.ping_ms === "number" && cb.ping_ms >= 0 ? cb.ping_ms : null;
+        if (pa === null && pb === null) { return a[0] < b[0] ? -1 : 1; }
+        if (pa === null) { return 1; }
+        if (pb === null) { return -1; }
+        return pa - pb;
       });
       tries.forEach(function (f) {
         var c = noms[f[0]] || { fournisseur: f[0], etat: "NON_CONFIGUREE" };

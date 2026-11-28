@@ -264,6 +264,7 @@ CoordLangues["de"] = {
   "console.chargeInactif": "keine Aufrufe",
   "console.jetonsConsommes": "Verbrauchte Tokens (E / A)",
   "console.version": "Version",
+  "console.pingServeur": "Server-Ping",
   "console.versionNonCommuniquee": "nicht mitgeteilt",
   "console.specialite": "Spezialität",
   "console.specialite.mistral": "offene Modelle, Effizienz, europäische Souveränität",
