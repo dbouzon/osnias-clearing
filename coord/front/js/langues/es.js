@@ -274,5 +274,6 @@ CoordLangues["es"] = {
   "console.specialite.deepseek": "razonamiento y matemáticas, precios bajos",
   "console.specialite.zai": "agentes y código, coste mínimo",
   "console.specialite.moonshot": "agentes de código, contexto largo",
-  "console.specialite.groq": "inferencia ultrarrápida, precios bajos"
+  "console.specialite.groq": "codificación (Qwen), precios bajos",
+  "console.specialite.groq_raisonnement": "razonamiento profundo (GPT-OSS 120B)"
 };
