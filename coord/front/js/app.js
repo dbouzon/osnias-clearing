@@ -211,31 +211,44 @@ window.Coord = (function () {
   /* ---- routeur ---- */
   const ecrans = {}; /* rempli par les modules d'écran */
 
+  /* M-COORD-SEO-01 : routage par History API (pathname), lisible par
+   * les crawlers. Les anciennes URL #/xxx sont redirigées une fois
+   * proprement vers /xxx (replaceState, sans rechargement). */
+  function chemin() {
+    const h = window.location.hash;
+    if (h.indexOf("#/") === 0) {
+      const c = h.slice(1);
+      history.replaceState({}, "", c === "/" ? "/" : c);
+      return c;
+    }
+    return window.location.pathname || "/";
+  }
+
   async function router() {
     rafraichirEntete();
-    const h = window.location.hash || "#/presentation";
+    const h = chemin();
     /* Écrans plein cadre : la colonne des missions est masquée. */
-    if (h === "#/presentation") { Coord.colonneMissions.masquer(); await ecrans.presentation(effacer()); return; }
-    if (h === "#/apropos") { Coord.colonneMissions.masquer(); await ecrans.apropos(effacer()); return; }
+    if (h === "/presentation") { Coord.colonneMissions.masquer(); await ecrans.presentation(effacer()); return; }
+    if (h === "/apropos") { Coord.colonneMissions.masquer(); await ecrans.apropos(effacer()); return; }
     /* M-COORD-ENGINE-04 : la page Engine est PUBLIQUE (décision pilote
      * M-COORD-ENGINE-02) — elle doit s'afficher SANS session, le serveur
      * contrôle déjà seul les données (GET public, POST de test admin).
      * Le contrôle de session arrive APRÈS cette route. */
-    if (h === "#/engine") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
+    if (h === "/engine") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
     if (!session) {
-      if (h.indexOf("#/mission/") === 0 || h === "#/creation") { /* conserve le hash */ }
+      if (h.indexOf("/mission/") === 0 || h === "/creation") { /* conserve le chemin */ }
       Coord.colonneMissions.masquer();
       await ecrans.connexion(effacer());
       return;
     }
-    if (h === "#/creation") { Coord.colonneMissions.masquer(); await ecrans.creation(effacer()); return; }
+    if (h === "/creation") { Coord.colonneMissions.masquer(); await ecrans.creation(effacer()); return; }
     /* M-COORD-API-STATUS-01 : console de supervision (admin serveur). */
-    if (h === "#/console") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
-    /* M-COORD-ENGINE-01 : #/engine = alias du bouton Engine ; la console
+    if (h === "/console") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
+    /* M-COORD-ENGINE-01 : /engine = alias du bouton Engine ; la console
      * reste contrôlée côté serveur (403 si non admin). */
-    if (h === "#/engine") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
+    if (h === "/engine") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
     /* Écrans deux volets : colonne des missions visible. */
-    const m = h.match(/^#\/mission\/([^/]+)$/);
+    const m = h.match(/^\/mission\/([^/]+)$/);
     if (m) {
       const id = decodeURIComponent(m[1]);
       await ecrans.mission(effacer(), id);
@@ -246,8 +259,14 @@ window.Coord = (function () {
     Coord.colonneMissions.maj(null);
   }
 
-  function naviguer(hash) {
-    window.location.hash = hash;
+  function naviguer(cible) {
+    /* Accepte l'ancien format "#/xxx" et le nouveau "/xxx". */
+    const cheminCible = cible.indexOf("#/") === 0 ? cible.slice(1) : cible;
+    if (cheminCible === window.location.pathname) {
+      routerProtege();
+      return;
+    }
+    history.pushState({}, "", cheminCible);
     routerProtege();
   }
 
@@ -280,7 +299,7 @@ window.Coord = (function () {
       changerLangue(e.target.value);
     });
     document.getElementById("btn-engine").addEventListener("click", function () {
-      naviguer("#/engine");
+      naviguer("/engine");
     });
     document.getElementById("btn-compte").addEventListener("click", async function () {
       if (session) {
@@ -288,10 +307,11 @@ window.Coord = (function () {
         session = null;
       }
       /* Sans session, le routeur affiche l'écran de connexion. */
-      naviguer("#/accueil");
+      naviguer("/accueil");
     });
     initTheme();
-    window.addEventListener("hashchange", function () { routerProtege(); });
+    window.addEventListener("popstate", function () { routerProtege(); });
+    /* M-COORD-SEO-01 : redirection des anciennes URL #/xxx. */
     const rep = await requete("GET", "/api/session");
     if (rep.statut === 200 && rep.donnees && rep.donnees.compte) {
       session = rep.donnees;

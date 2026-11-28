@@ -28,7 +28,7 @@
     var carte = Coord.el("div", "carte placeholder-accueil");
     carte.appendChild(Coord.el("p", null, "ui.selectionner"));
     carte.appendChild(Coord.bouton("ui.nouvelleMission", function () {
-      Coord.naviguer("#/creation");
+      Coord.naviguer("/creation");
     }, "principal"));
     contenu.appendChild(carte);
   }
