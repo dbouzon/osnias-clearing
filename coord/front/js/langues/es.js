@@ -269,11 +269,12 @@ CoordLangues["es"] = {
   "console.specialite": "Especialidad",
   "console.specialite.mistral": "modelos abiertos, eficiencia, soberanía europea",
   "console.specialite.anthropic": "redacción, razonamiento largo, seguridad",
-  "console.specialite.openai": "generalista polivalente, ecosistema amplio",
+  "console.specialite.openai": "razonamiento de vanguardia (familia Sol)",
   "console.specialite.gemini": "contexto muy largo, multimodal",
   "console.specialite.deepseek": "razonamiento y matemáticas, precios bajos",
   "console.specialite.zai": "agentes y código, coste mínimo",
   "console.specialite.moonshot": "agentes de código, contexto largo",
   "console.specialite.groq": "codificación (Qwen), precios bajos",
-  "console.specialite.groq_raisonnement": "razonamiento profundo (GPT-OSS 120B)"
+  "console.specialite.groq_raisonnement": "razonamiento profundo (GPT-OSS 120B)",
+  "console.specialite.openai_codage": "codificación (GPT-5.3 Codex)"
 };

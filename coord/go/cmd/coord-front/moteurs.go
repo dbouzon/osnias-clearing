@@ -106,6 +106,7 @@ type moteursConf struct {
 	Moonshot         fournisseurMoteurConf       `json:"moonshot"`
 	Groq             fournisseurMoteurConf       `json:"groq"`
 	GroqRaisonnement fournisseurMoteurConf       `json:"groq_raisonnement"`
+	OpenaiCodage     fournisseurMoteurConf       `json:"openai_codage"`
 	Niveaux          map[string]niveauMoteurConf `json:"niveaux"`
 	PlafondAppels    int                         `json:"plafond_appels"`
 	TimeoutCadrage   int                         `json:"timeout_cadrage"`
@@ -162,6 +163,7 @@ func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 		"moonshot":          mc.Moonshot,
 		"groq":              mc.Groq,
 		"groq_raisonnement": mc.GroqRaisonnement,
+		"openai_codage":     mc.OpenaiCodage,
 	}
 }
 
@@ -420,6 +422,10 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// M-COORD-API-GROQ-02 : même API Groq que "groq", entrée
 			// distincte pour la fonction raisonnement (gpt-oss-120b).
 			base = "https://api.groq.com/openai"
+		case "openai_codage":
+			// M-COORD-API-OPENAI-02 : même API OpenAI que "openai",
+			// entrée distincte pour la fonction codage (gpt-5.3-codex).
+			base = "https://api.openai.com"
 		}
 	}
 	timeout := regime.timeout(etape)
