@@ -264,16 +264,6 @@ CoordLangues["zh"] = {
   "console.pingServeur": "服务器 ping",
   "console.versionNonCommuniquee": "未提供",
   "console.specialite": "特长",
-  "console.specialite.mistral": "文本推理（Mistral Large）",
-  "console.specialite.anthropic": "写作、长推理、安全性",
-  "console.specialite.openai": "前沿推理（Sol 系列）",
-  "console.specialite.gemini": "超长上下文、多模态",
-  "console.specialite.deepseek": "快速、低成本（Flash）",
-  "console.specialite.zai": "智能体与代码、成本最低",
-  "console.specialite.moonshot": "代码智能体、长上下文",
-  "console.specialite.groq": "代码（Qwen）、低价",
-  "console.specialite.groq_raisonnement": "深度推理（GPT-OSS 120B）",
-  "console.specialite.openai_codage": "代码（GPT-5.3 Codex）",
   "console.compteur.total": "连接器总数",
   "console.compteur.raisonnement": "推理连接器",
   "console.compteur.codage": "代码连接器",
@@ -282,8 +272,5 @@ CoordLangues["zh"] = {
   "console.type.tous": "所有连接器",
   "console.type.raisonnement": "文本推理连接器",
   "console.type.codage": "代码连接器",
-  "console.type.generaliste": "通用连接器",
-  "console.specialite.mistral_codage": "代码（Codestral）",
-  "console.specialite.deepseek_raisonnement": "推理与数学（V4 Pro）",
-  "console.specialite.deepseek_codage": "代码（Flash）"
+  "console.type.generaliste": "通用连接器"
 };

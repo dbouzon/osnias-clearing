@@ -383,6 +383,10 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 		periode = "historique"
 	}
 	fournisseurs := regime.fournisseurs()
+	// M-COORD-CONNECT-01 : catalogue source unique (nom, site, type,
+	// spécialités i18n par fiche).
+	catalogue := g.regimeCatalogue()
+	fiches := catalogue.enMap()
 	tests := g.lireTests()
 
 	// M-COORD-API-PING-01 : ping serveur (TCP+TLS) des fournisseurs,
@@ -408,6 +412,7 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 	for _, nom := range nomsMoteurs {
 		f := fournisseurs[nom]
 		modele := premierModeleFournisseur(regime, nom)
+		fiche := fiches[nom]
 		carte := map[string]any{
 			"fournisseur":  nom,
 			"integre":      true,
@@ -416,6 +421,11 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 			"modele_teste": modele,
 			"contrat":      contratAffichable(console.Contrats[nom]),
 			"ping_ms":      pings[nom],
+			// M-COORD-CONNECT-01 : fiche du catalogue serveur.
+			"nom":         fiche.Nom,
+			"site":        fiche.Site,
+			"type":        fiche.Type,
+			"specialites": fiche.Specialites,
 		}
 		dernier, valide, etat := dernierTestValide(tests, nom, f, modele, console.fraicheur())
 		carte["etat"] = etat

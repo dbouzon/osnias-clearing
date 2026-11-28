@@ -264,16 +264,6 @@ CoordLangues["es"] = {
   "console.pingServeur": "Ping del servidor",
   "console.versionNonCommuniquee": "no comunicada",
   "console.specialite": "Especialidad",
-  "console.specialite.mistral": "razonamiento textual (Mistral Large)",
-  "console.specialite.anthropic": "redacción, razonamiento largo, seguridad",
-  "console.specialite.openai": "razonamiento de vanguardia (familia Sol)",
-  "console.specialite.gemini": "contexto muy largo, multimodal",
-  "console.specialite.deepseek": "rápido, coste mínimo (Flash)",
-  "console.specialite.zai": "agentes y código, coste mínimo",
-  "console.specialite.moonshot": "agentes de código, contexto largo",
-  "console.specialite.groq": "codificación (Qwen), precios bajos",
-  "console.specialite.groq_raisonnement": "razonamiento profundo (GPT-OSS 120B)",
-  "console.specialite.openai_codage": "codificación (GPT-5.3 Codex)",
   "console.compteur.total": "Conectores totales",
   "console.compteur.raisonnement": "Conectores de razonamiento",
   "console.compteur.codage": "Conectores de codificación",
@@ -282,8 +272,5 @@ CoordLangues["es"] = {
   "console.type.tous": "Todos los conectores",
   "console.type.raisonnement": "Conector de razonamiento textual",
   "console.type.codage": "Conector de codificación",
-  "console.type.generaliste": "Conector generalista",
-  "console.specialite.mistral_codage": "codificación (Codestral)",
-  "console.specialite.deepseek_raisonnement": "razonamiento y matemáticas (V4 Pro)",
-  "console.specialite.deepseek_codage": "codificación (Flash)"
+  "console.type.generaliste": "Conector generalista"
 };
