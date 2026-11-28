@@ -267,7 +267,7 @@ CoordLangues["zh"] = {
   "console.pingServeur": "服务器 ping",
   "console.versionNonCommuniquee": "未提供",
   "console.specialite": "特长",
-  "console.specialite.mistral": "开放权重、高效率、欧洲主权",
+  "console.specialite.mistral": "文本推理（Mistral Large）",
   "console.specialite.anthropic": "写作、长推理、安全性",
   "console.specialite.openai": "前沿推理（Sol 系列）",
   "console.specialite.gemini": "超长上下文、多模态",
@@ -276,5 +276,6 @@ CoordLangues["zh"] = {
   "console.specialite.moonshot": "代码智能体、长上下文",
   "console.specialite.groq": "代码（Qwen）、低价",
   "console.specialite.groq_raisonnement": "深度推理（GPT-OSS 120B）",
-  "console.specialite.openai_codage": "代码（GPT-5.3 Codex）"
+  "console.specialite.openai_codage": "代码（GPT-5.3 Codex）",
+  "console.specialite.mistral_codage": "代码（Codestral）"
 };

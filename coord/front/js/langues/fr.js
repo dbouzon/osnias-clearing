@@ -267,7 +267,7 @@ CoordLangues["fr"] = {
   "console.pingServeur": "Ping serveur",
   "console.versionNonCommuniquee": "non communiquée",
   "console.specialite": "Spécialité",
-  "console.specialite.mistral": "modèles ouverts, efficacité, souveraineté européenne",
+  "console.specialite.mistral": "raisonnement textuel (Mistral Large)",
   "console.specialite.anthropic": "rédaction, raisonnement long, sûreté",
   "console.specialite.openai": "raisonnement de pointe (famille Sol)",
   "console.specialite.gemini": "contexte très long, multimodal",
@@ -276,5 +276,6 @@ CoordLangues["fr"] = {
   "console.specialite.moonshot": "agents de code, contexte long",
   "console.specialite.groq": "codage (Qwen), prix bas",
   "console.specialite.groq_raisonnement": "raisonnement profond (GPT-OSS 120B)",
-  "console.specialite.openai_codage": "codage (GPT-5.3 Codex)"
+  "console.specialite.openai_codage": "codage (GPT-5.3 Codex)",
+  "console.specialite.mistral_codage": "codage (Codestral)"
 };

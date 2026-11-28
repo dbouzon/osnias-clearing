@@ -98,6 +98,7 @@ func (n niveauMoteurConf) etape(nom string) (etapeMoteurConf, bool) {
 
 type moteursConf struct {
 	Mistral          fournisseurMoteurConf       `json:"mistral"`
+	MistralCodage    fournisseurMoteurConf       `json:"mistral_codage"`
 	Anthropic        fournisseurMoteurConf       `json:"anthropic"`
 	Openai           fournisseurMoteurConf       `json:"openai"`
 	Gemini           fournisseurMoteurConf       `json:"gemini"`
@@ -164,6 +165,7 @@ func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 		"groq":              mc.Groq,
 		"groq_raisonnement": mc.GroqRaisonnement,
 		"openai_codage":     mc.OpenaiCodage,
+		"mistral_codage":    mc.MistralCodage,
 	}
 }
 
@@ -426,6 +428,10 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// M-COORD-API-OPENAI-02 : même API OpenAI que "openai",
 			// entrée distincte pour la fonction codage (gpt-5.3-codex).
 			base = "https://api.openai.com"
+		case "mistral_codage":
+			// M-COORD-API-MISTRAL-02 : même API Mistral que "mistral",
+			// entrée distincte pour la fonction codage (codestral-latest).
+			base = "https://api.mistral.ai"
 		}
 	}
 	timeout := regime.timeout(etape)
