@@ -16,7 +16,8 @@
     ["gemini", "Google Gemini", "AI Studio · google.com"],
     ["deepseek", "DeepSeek", "deepseek.com"],
     ["zai", "Z.AI", "z.ai"],
-    ["moonshot", "Moonshot Kimi", "moonshot.ai"]
+    ["moonshot", "Moonshot Kimi", "moonshot.ai"],
+    ["groq", "Groq", "groq.com"]
   ];
 
   function badgeEtat(etat) {
