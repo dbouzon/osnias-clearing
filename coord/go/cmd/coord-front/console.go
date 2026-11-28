@@ -388,7 +388,7 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 	// M-COORD-API-PING-01 : ping serveur (TCP+TLS) des fournisseurs,
 	// mesuré EN PARALLÈLE au moment de la requête. Sans requête API,
 	// sans jeton, sans clé : aucune dépense. -1 = échec/timeout.
-	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot", "groq", "groq_raisonnement"}
+	nomsMoteurs := []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot", "groq", "groq_raisonnement", "openai_codage"}
 	pings := map[string]int64{}
 	var muPing sync.Mutex
 	var wgPing sync.WaitGroup
@@ -819,6 +819,9 @@ func baseFournisseur(nom string, f fournisseurMoteurConf) string {
 	case "groq_raisonnement":
 		// M-COORD-API-GROQ-02 : même endpoint que "groq".
 		return "https://api.groq.com/openai"
+	case "openai_codage":
+		// M-COORD-API-OPENAI-02 : même endpoint que "openai".
+		return "https://api.openai.com"
 	case "anthropic":
 		return "https://api.anthropic.com"
 	}

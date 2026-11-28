@@ -12,7 +12,8 @@
   var FOURNISSEURS = [
     ["mistral", "Mistral AI", "mistral.ai"],
     ["anthropic", "Anthropic", "PBC · anthropic.com"],
-    ["openai", "OpenAI", "openai.com"],
+    ["openai", "OpenAI Raisonnement", "openai.com"],
+    ["openai_codage", "OpenAI Codage", "openai.com"],
     ["gemini", "Google Gemini", "AI Studio · google.com"],
     ["deepseek", "DeepSeek", "deepseek.com"],
     ["zai", "Z.AI", "z.ai"],

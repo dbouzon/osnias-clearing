@@ -269,11 +269,12 @@ CoordLangues["zh"] = {
   "console.specialite": "特长",
   "console.specialite.mistral": "开放权重、高效率、欧洲主权",
   "console.specialite.anthropic": "写作、长推理、安全性",
-  "console.specialite.openai": "通用全能、生态广泛",
+  "console.specialite.openai": "前沿推理（Sol 系列）",
   "console.specialite.gemini": "超长上下文、多模态",
   "console.specialite.deepseek": "推理与数学、低价",
   "console.specialite.zai": "智能体与代码、成本最低",
   "console.specialite.moonshot": "代码智能体、长上下文",
   "console.specialite.groq": "代码（Qwen）、低价",
-  "console.specialite.groq_raisonnement": "深度推理（GPT-OSS 120B）"
+  "console.specialite.groq_raisonnement": "深度推理（GPT-OSS 120B）",
+  "console.specialite.openai_codage": "代码（GPT-5.3 Codex）"
 };
