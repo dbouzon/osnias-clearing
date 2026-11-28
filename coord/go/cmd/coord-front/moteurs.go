@@ -103,6 +103,7 @@ type moteursConf struct {
 	Gemini          fournisseurMoteurConf       `json:"gemini"`
 	Deepseek        fournisseurMoteurConf       `json:"deepseek"`
 	Zai             fournisseurMoteurConf       `json:"zai"`
+	Moonshot        fournisseurMoteurConf       `json:"moonshot"`
 	Niveaux         map[string]niveauMoteurConf `json:"niveaux"`
 	PlafondAppels   int                         `json:"plafond_appels"`
 	TimeoutCadrage  int                         `json:"timeout_cadrage"`
@@ -156,6 +157,7 @@ func (mc moteursConf) fournisseurs() map[string]fournisseurMoteurConf {
 		"gemini":    mc.Gemini,
 		"deepseek":  mc.Deepseek,
 		"zai":       mc.Zai,
+		"moonshot":  mc.Moonshot,
 	}
 }
 
@@ -400,6 +402,11 @@ func (g *gateway) appelEtape(p *projetDemo, etape, system, demande string) (resu
 			// racine /api/paas/v4, chemins /chat/completions et /models
 			// (l'adaptateur commun ajoute /v1/... et ne convient pas).
 			base = "https://api.z.ai/api/paas/v4"
+		case "moonshot":
+			// M-COORD-API-KIMI-01 : API Moonshot (Kimi) nativement
+			// OpenAI-compatible sous /v1 (l'adaptateur commun ajoute
+			// /v1/chat/completions, Bearer).
+			base = "https://api.moonshot.ai"
 		}
 	}
 	timeout := regime.timeout(etape)

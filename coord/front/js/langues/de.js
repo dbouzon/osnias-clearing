@@ -272,4 +272,5 @@ CoordLangues["de"] = {
   "console.specialite.gemini": "sehr langer Kontext, multimodal",
   "console.specialite.deepseek": "Schlussfolgern und Mathematik, niedrige Preise",
   "console.specialite.zai": "Agenten und Code, günstigster Preis",
+  "console.specialite.moonshot": "Code-Agenten, langer Kontext"
 };

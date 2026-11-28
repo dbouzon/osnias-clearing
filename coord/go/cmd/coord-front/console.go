@@ -381,7 +381,7 @@ func (g *gateway) consoleEtat(w http.ResponseWriter, r *http.Request) {
 	tests := g.lireTests()
 
 	cartes := []map[string]any{}
-	for _, nom := range []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai"} {
+	for _, nom := range []string{"mistral", "anthropic", "openai", "gemini", "deepseek", "zai", "moonshot"} {
 		f := fournisseurs[nom]
 		modele := premierModeleFournisseur(regime, nom)
 		carte := map[string]any{
@@ -756,6 +756,10 @@ func baseFournisseur(nom string, f fournisseurMoteurConf) string {
 		// M-COORD-API-ZAI-01 : racine /api/paas/v4 de Z.AI (chemins
 		// /models et /chat/completions, sans le préfixe /v1 commun).
 		return "https://api.z.ai/api/paas/v4"
+	case "moonshot":
+		// M-COORD-API-KIMI-01 : racine standard, l'adaptateur commun
+		// ajoute /v1/models et /v1/chat/completions.
+		return "https://api.moonshot.ai"
 	case "anthropic":
 		return "https://api.anthropic.com"
 	}
