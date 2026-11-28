@@ -182,8 +182,8 @@ func TestConsoleEtatSansDepense(t *testing.T) {
 		t.Fatalf("GET /etat a déclenché des appels fournisseur : chat=%d models=%d", chats, models)
 	}
 	cartes, _ := m["fournisseurs"].([]any)
-	if len(cartes) != 13 {
-		t.Fatalf("treize cartes attendues, reçu %d", len(cartes))
+	if len(cartes) != 15 {
+		t.Fatalf("quinze cartes attendues, reçu %d", len(cartes))
 	}
 	if m["grille"] == nil || m["jetons_missions"] == nil {
 		t.Fatalf("etat incomplet : %v", m)
