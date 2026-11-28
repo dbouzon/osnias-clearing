@@ -212,10 +212,7 @@ CoordLangues["es"] = {
   "app.githubConnexion": "Iniciar sesión con GitHub",
   "app.githubAide": "Sus misiones vivirán en uno de sus repos de GitHub."
 ,
-  "console.titre": "Supervisión de los motores de IA",
-  "console.periode": "Periodo",
-  "console.periodeMois": "Mes en curso (UTC)",
-  "console.periodeHistorique": "Histórico disponible (90 días)",
+  "console.titre": "Supervisión de conectores IA",
   "console.origine": "Tokens del registro COORD (purga de 90 días, sin total de por vida; solo uso de COORD).",
   "console.actualisation": "Actualizado",
   "console.testDispo": "Probar (gratis)",
@@ -277,5 +274,14 @@ CoordLangues["es"] = {
   "console.specialite.groq": "codificación (Qwen), precios bajos",
   "console.specialite.groq_raisonnement": "razonamiento profundo (GPT-OSS 120B)",
   "console.specialite.openai_codage": "codificación (GPT-5.3 Codex)",
+  "console.compteur.total": "Conectores totales",
+  "console.compteur.raisonnement": "Conectores de razonamiento",
+  "console.compteur.codage": "Conectores de codificación",
+  "console.compteur.generaliste": "Conectores generalistas",
+  "console.typeSelecteur": "Tipo de conector",
+  "console.type.tous": "Todos los conectores",
+  "console.type.raisonnement": "Conector de razonamiento textual",
+  "console.type.codage": "Conector de codificación",
+  "console.type.generaliste": "Conector generalista",
   "console.specialite.mistral_codage": "codificación (Codestral)"
 };

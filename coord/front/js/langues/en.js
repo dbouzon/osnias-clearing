@@ -212,10 +212,7 @@ CoordLangues["en"] = {
   "app.githubConnexion": "Sign in with GitHub",
   "app.githubAide": "Your missions will live in one of your GitHub repos."
 ,
-  "console.titre": "AI engines supervision",
-  "console.periode": "Period",
-  "console.periodeMois": "Current month (UTC)",
-  "console.periodeHistorique": "Available history (90 days)",
+  "console.titre": "Supervision of AI connectors",
   "console.origine": "Tokens from the COORD journal (90-day purge, no lifetime total; COORD usage only).",
   "console.actualisation": "Updated",
   "console.testDispo": "Test (free)",
@@ -277,5 +274,14 @@ CoordLangues["en"] = {
   "console.specialite.groq": "coding (Qwen), low pricing",
   "console.specialite.groq_raisonnement": "deep reasoning (GPT-OSS 120B)",
   "console.specialite.openai_codage": "coding (GPT-5.3 Codex)",
+  "console.compteur.total": "Total connectors",
+  "console.compteur.raisonnement": "Reasoning connectors",
+  "console.compteur.codage": "Coding connectors",
+  "console.compteur.generaliste": "Generalist connectors",
+  "console.typeSelecteur": "Connector type",
+  "console.type.tous": "All connectors",
+  "console.type.raisonnement": "Textual Reasoning connector",
+  "console.type.codage": "Coding connector",
+  "console.type.generaliste": "Generalist connector",
   "console.specialite.mistral_codage": "coding (Codestral)"
 };

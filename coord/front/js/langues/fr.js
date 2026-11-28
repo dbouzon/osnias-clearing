@@ -212,10 +212,7 @@ CoordLangues["fr"] = {
   "app.githubConnexion": "Se connecter avec GitHub",
   "app.githubAide": "Vos missions vivront dans un de vos repos GitHub."
 ,
-  "console.titre": "Supervision des moteurs IA",
-  "console.periode": "Période",
-  "console.periodeMois": "Mois en cours (UTC)",
-  "console.periodeHistorique": "Historique disponible (90 j)",
+  "console.titre": "Supervision des connecteurs IA",
   "console.origine": "Jetons issus du journal COORD (purge 90 jours, aucun total depuis l'origine ; compteur COORD uniquement).",
   "console.actualisation": "Actualisation",
   "console.testDispo": "Tester (gratuit)",
@@ -277,5 +274,14 @@ CoordLangues["fr"] = {
   "console.specialite.groq": "codage (Qwen), prix bas",
   "console.specialite.groq_raisonnement": "raisonnement profond (GPT-OSS 120B)",
   "console.specialite.openai_codage": "codage (GPT-5.3 Codex)",
+  "console.compteur.total": "Total connecteurs",
+  "console.compteur.raisonnement": "Connecteurs raisonnement",
+  "console.compteur.codage": "Connecteurs codage",
+  "console.compteur.generaliste": "Connecteurs généralistes",
+  "console.typeSelecteur": "Type de connecteur",
+  "console.type.tous": "Tous les connecteurs",
+  "console.type.raisonnement": "Connecteur Raisonnement Textuel",
+  "console.type.codage": "Connecteur Codage",
+  "console.type.generaliste": "Connecteur généraliste",
   "console.specialite.mistral_codage": "codage (Codestral)"
 };

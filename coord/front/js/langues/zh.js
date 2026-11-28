@@ -212,10 +212,7 @@ CoordLangues["zh"] = {
   "app.githubConnexion": "使用 GitHub 登录",
   "app.githubAide": "您的任务将保存在您的一个 GitHub 仓库中。"
 ,
-  "console.titre": "AI 引擎监控",
-  "console.periode": "期间",
-  "console.periodeMois": "当月（UTC）",
-  "console.periodeHistorique": "可用历史（90 天）",
+  "console.titre": "AI 连接器监控",
   "console.origine": "数据来自 COORD 日志（90 天清理，无终身总量；仅统计 COORD 用量）。",
   "console.actualisation": "更新于",
   "console.testDispo": "测试（免费）",
@@ -277,5 +274,14 @@ CoordLangues["zh"] = {
   "console.specialite.groq": "代码（Qwen）、低价",
   "console.specialite.groq_raisonnement": "深度推理（GPT-OSS 120B）",
   "console.specialite.openai_codage": "代码（GPT-5.3 Codex）",
+  "console.compteur.total": "连接器总数",
+  "console.compteur.raisonnement": "推理连接器",
+  "console.compteur.codage": "代码连接器",
+  "console.compteur.generaliste": "通用连接器",
+  "console.typeSelecteur": "连接器类型",
+  "console.type.tous": "所有连接器",
+  "console.type.raisonnement": "文本推理连接器",
+  "console.type.codage": "代码连接器",
+  "console.type.generaliste": "通用连接器",
   "console.specialite.mistral_codage": "代码（Codestral）"
 };

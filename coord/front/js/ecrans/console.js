@@ -10,18 +10,28 @@
  * assets/ et le pied de page de la console. */
 (function () {
   var FOURNISSEURS = [
-    ["mistral", "Mistral Raisonnement Textuel", "mistral.ai"],
-    ["mistral_codage", "Mistral Codage", "mistral.ai"],
-    ["anthropic", "Anthropic", "PBC · anthropic.com"],
-    ["openai", "OpenAI Raisonnement", "openai.com"],
-    ["openai_codage", "OpenAI Codage", "openai.com"],
-    ["gemini", "Google Gemini", "AI Studio · google.com"],
-    ["deepseek", "DeepSeek", "deepseek.com"],
-    ["zai", "Z.AI", "z.ai"],
-    ["moonshot", "Moonshot Kimi", "moonshot.ai"],
-    ["groq", "Groq Codage", "groq.com"],
-    ["groq_raisonnement", "Groq Raisonnement", "groq.com"]
+    ["mistral", "Mistral Raisonnement Textuel", "mistral.ai", "raisonnement"],
+    ["mistral_codage", "Mistral Codage", "mistral.ai", "codage"],
+    ["anthropic", "Anthropic", "PBC · anthropic.com", "generaliste"],
+    ["openai", "OpenAI Raisonnement", "openai.com", "raisonnement"],
+    ["openai_codage", "OpenAI Codage", "openai.com", "codage"],
+    ["gemini", "Google Gemini", "AI Studio · google.com", "generaliste"],
+    ["deepseek", "DeepSeek", "deepseek.com", "generaliste"],
+    ["zai", "Z.AI", "z.ai", "codage"],
+    ["moonshot", "Moonshot Kimi", "moonshot.ai", "codage"],
+    ["groq", "Groq Codage", "groq.com", "codage"],
+    ["groq_raisonnement", "Groq Raisonnement", "groq.com", "raisonnement"]
   ];
+
+  /* M-COORD-ENGINE-10 (décision du pilote) : compteurs par type de
+   * connecteur — total = raisonnement + codage + généraliste — et
+   * sélecteur de type filtrant les cartes. La période (historique
+   * 90 j) devient fixe : le sélecteur de période est retiré. */
+  function compterTypes() {
+    var n = { total: FOURNISSEURS.length, raisonnement: 0, codage: 0, generaliste: 0 };
+    FOURNISSEURS.forEach(function (f) { n[f[3]] += 1; });
+    return n;
+  }
 
   function badgeEtat(etat) {
     var classe = { OPERATIONNELLE: "ok", ERREUR: "bad" }[etat] || "neutre";
@@ -203,18 +213,37 @@
       return;
     }
 
-    /* Sélecteur de période (mois en cours / historique disponible). */
+    /* M-COORD-ENGINE-10 : compteurs par type de connecteur et
+     * sélecteur de type (à la place de la période). */
+    var compteurs = compterTypes();
+    var barreCompteur = document.createElement("div");
+    barreCompteur.className = "console-barre";
+    [["console.compteur.total", compteurs.total],
+     ["console.compteur.raisonnement", compteurs.raisonnement],
+     ["console.compteur.codage", compteurs.codage],
+     ["console.compteur.generaliste", compteurs.generaliste]].forEach(function (c) {
+      var p = document.createElement("span");
+      p.className = "console-compteur";
+      p.textContent = Coord.t(c[0]) + " : " + c[1];
+      barreCompteur.appendChild(p);
+    });
+    contenu.appendChild(barreCompteur);
+
+    var typeCourant = "tous";
     var barre = document.createElement("div");
     barre.className = "console-barre";
     var sel = document.createElement("select");
-    sel.setAttribute("aria-label", Coord.t("console.periode"));
-    [["historique", "console.periodeHistorique"], ["mois", "console.periodeMois"]].forEach(function (o) {
+    sel.setAttribute("aria-label", Coord.t("console.typeSelecteur"));
+    [["tous", "console.type.tous"],
+     ["raisonnement", "console.type.raisonnement"],
+     ["codage", "console.type.codage"],
+     ["generaliste", "console.type.generaliste"]].forEach(function (o) {
       var opt = document.createElement("option");
       opt.value = o[0];
       opt.textContent = Coord.t(o[1]);
       sel.appendChild(opt);
     });
-    sel.addEventListener("change", function () { rafraichir(sel.value); });
+    sel.addEventListener("change", function () { typeCourant = sel.value; rafraichir(); });
     var bTous = null;
     if (etat && etat.admin) {
       bTous = Coord.bouton("console.testTous", function () { testerTous(bTous); }, "principal");
@@ -257,8 +286,8 @@
 
     var enCours = false;
 
-    async function rafraichir(periode) {
-      var rep = await Coord.requete("GET", "/api/console/etat?periode=" + encodeURIComponent(periode));
+    async function rafraichir() {
+      var rep = await Coord.requete("GET", "/api/console/etat?periode=historique");
       if (rep.statut !== 200) { return; }
       etat = rep.donnees;
       grille.textContent = "";
@@ -281,6 +310,7 @@
         return pa - pb;
       });
       tries.forEach(function (f) {
+        if (typeCourant !== "tous" && f[3] !== typeCourant) { return; }
         var c = noms[f[0]] || { fournisseur: f[0], etat: "NON_CONFIGUREE" };
         c.nom = f[1]; c.proprietaire = f[2];
         grille.appendChild(carteFournisseur(etat, c, tester, charges[f[0]] || null));
