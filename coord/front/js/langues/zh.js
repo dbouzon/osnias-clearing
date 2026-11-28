@@ -272,4 +272,5 @@ CoordLangues["zh"] = {
   "console.specialite.gemini": "超长上下文、多模态",
   "console.specialite.deepseek": "推理与数学、低价",
   "console.specialite.zai": "智能体与代码、成本最低",
+  "console.specialite.moonshot": "代码智能体、长上下文"
 };
