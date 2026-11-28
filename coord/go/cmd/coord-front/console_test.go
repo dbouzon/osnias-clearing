@@ -481,3 +481,11 @@ func TestConsoleAgregatsBornesUTC(t *testing.T) {
 		t.Fatalf("borne fin absente")
 	}
 }
+
+// TestPingServeurSansEndpoint : fournisseur sans endpoint connu =
+// -1, sans aucun accès réseau (M-COORD-API-PING-01).
+func TestPingServeurSansEndpoint(t *testing.T) {
+	if got := pingServeur("inconnu", fournisseurMoteurConf{}); got != -1 {
+		t.Fatalf("pingServeur inconnu : attendu -1, reçu %d", got)
+	}
+}

@@ -264,6 +264,7 @@ CoordLangues["zh"] = {
   "console.chargeInactif": "无调用",
   "console.jetonsConsommes": "已消耗令牌（入 / 出）",
   "console.version": "版本",
+  "console.pingServeur": "服务器 ping",
   "console.versionNonCommuniquee": "未提供",
   "console.specialite": "特长",
   "console.specialite.mistral": "开放权重、高效率、欧洲主权",
