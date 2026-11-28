@@ -212,10 +212,7 @@ CoordLangues["de"] = {
   "app.githubConnexion": "Mit GitHub anmelden",
   "app.githubAide": "Ihre Missionen leben in einem Ihrer GitHub-Repos."
 ,
-  "console.titre": "Überwachung der KI-Engines",
-  "console.periode": "Zeitraum",
-  "console.periodeMois": "Aktueller Monat (UTC)",
-  "console.periodeHistorique": "Verfügbaren Verlauf (90 Tage)",
+  "console.titre": "Überwachung der KI-Konnektoren",
   "console.origine": "Tokens aus dem COORD-Journal (90-Tage-Purge, keine Lebenszeit-Summe; nur COORD-Verbrauch).",
   "console.actualisation": "Aktualisiert",
   "console.testDispo": "Testen (gratis)",
@@ -277,5 +274,14 @@ CoordLangues["de"] = {
   "console.specialite.groq": "Codieren (Qwen), niedrige Preise",
   "console.specialite.groq_raisonnement": "tiefes Denken (GPT-OSS 120B)",
   "console.specialite.openai_codage": "Codieren (GPT-5.3 Codex)",
+  "console.compteur.total": "Konnektoren gesamt",
+  "console.compteur.raisonnement": "Konnektoren: sprachliches Denken",
+  "console.compteur.codage": "Konnektoren: Codieren",
+  "console.compteur.generaliste": "Konnektoren: Generalisten",
+  "console.typeSelecteur": "Konnektortyp",
+  "console.type.tous": "Alle Konnektoren",
+  "console.type.raisonnement": "Konnektor: sprachliches Denken",
+  "console.type.codage": "Konnektor: Codieren",
+  "console.type.generaliste": "Konnektor: Generalist",
   "console.specialite.mistral_codage": "Codieren (Codestral)"
 };

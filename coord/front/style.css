@@ -223,6 +223,9 @@ body.sombre .message.evenement-binome { border-color: var(--trait); }
 /* ---- console de supervision (M-COORD-API-STATUS-01) ---- */
 .console-barre { display: flex; justify-content: space-between; align-items: center;
   gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+/* M-COORD-ENGINE-10 : compteurs par type de connecteur. */
+.console-compteur { background: var(--carte); border: 1px solid var(--trait);
+  border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; color: var(--bleu); }
 .console-notice { color: var(--gris); font-size: 0.78rem; margin: 0 0 14px; }
 .console-retour { min-height: 20px; color: var(--bleu); font-size: 0.8rem; margin: 12px 0; }
 .console-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
