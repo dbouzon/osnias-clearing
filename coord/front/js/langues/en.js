@@ -264,16 +264,6 @@ CoordLangues["en"] = {
   "console.pingServeur": "Server ping",
   "console.versionNonCommuniquee": "not disclosed",
   "console.specialite": "Specialty",
-  "console.specialite.mistral": "textual reasoning (Mistral Large)",
-  "console.specialite.anthropic": "writing, long reasoning, safety",
-  "console.specialite.openai": "frontier reasoning (Sol family)",
-  "console.specialite.gemini": "very long context, multimodal",
-  "console.specialite.deepseek": "fast, minimal cost (Flash)",
-  "console.specialite.zai": "agents and coding, lowest cost",
-  "console.specialite.moonshot": "code agents, long context",
-  "console.specialite.groq": "coding (Qwen), low pricing",
-  "console.specialite.groq_raisonnement": "deep reasoning (GPT-OSS 120B)",
-  "console.specialite.openai_codage": "coding (GPT-5.3 Codex)",
   "console.compteur.total": "Total connectors",
   "console.compteur.raisonnement": "Reasoning connectors",
   "console.compteur.codage": "Coding connectors",
@@ -282,8 +272,5 @@ CoordLangues["en"] = {
   "console.type.tous": "All connectors",
   "console.type.raisonnement": "Textual Reasoning connector",
   "console.type.codage": "Coding connector",
-  "console.type.generaliste": "Generalist connector",
-  "console.specialite.mistral_codage": "coding (Codestral)",
-  "console.specialite.deepseek_raisonnement": "reasoning and mathematics (V4 Pro)",
-  "console.specialite.deepseek_codage": "coding (Flash)"
+  "console.type.generaliste": "Generalist connector"
 };

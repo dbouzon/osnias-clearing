@@ -112,6 +112,13 @@ type gateway struct {
 	muJournal     sync.Mutex
 	compteurs     *compteursMoteurs
 
+	// M-COORD-CONNECT-01 : catalogue des connecteurs (source unique,
+	// connecteurs.json à côté de gateway.json, relecture à chaud par
+	// mtime, fail-closed sur le repli intégré).
+	muCatalogue    sync.Mutex
+	catalogue      catalogueConf
+	mtimeCatalogue time.Time
+
 	// M-COORD-API-STATUS-01 : état de la console (anti-doublon des
 	// tests et garde-rythme, en mémoire, jamais persisté).
 	muConsole          sync.Mutex

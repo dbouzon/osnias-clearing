@@ -90,46 +90,29 @@ func pageStatiqueRendue(chemin string) pageRendue {
 	}
 }
 
-// connecteursRendus : nom et type des connecteurs, alignés sur le
-// front (console.js FOURNISSEURS, M-COORD-ENGINE-10 et suivantes).
-var connecteursRendus = []struct {
-	cle, nom, typeFamille, specialite string
-}{
-	{"mistral", "Mistral Raisonnement Textuel", "raisonnement", "raisonnement textuel (Mistral Large)"},
-	{"mistral_codage", "Mistral Codage", "codage", "codage (Codestral)"},
-	{"anthropic", "Anthropic", "généraliste", "rédaction, raisonnement long, sûreté"},
-	{"openai", "OpenAI Raisonnement", "raisonnement", "raisonnement de pointe (famille Sol)"},
-	{"openai_codage", "OpenAI Codage", "codage", "codage (GPT-5.3 Codex)"},
-	{"gemini", "Google Gemini", "généraliste", "contexte très long, multimodal"},
-	{"deepseek", "DeepSeek Flash", "généraliste", "rapide, coût minimal (Flash)"},
-	{"deepseek_raisonnement", "DeepSeek Raisonnement", "raisonnement", "raisonnement et mathématiques (V4 Pro)"},
-	{"deepseek_codage", "DeepSeek Codage", "codage", "codage (Flash)"},
-	{"zai", "Z.AI", "codage", "agents et code, coût minimal"},
-	{"moonshot", "Moonshot Kimi", "codage", "agents de code, contexte long"},
-	{"groq", "Groq Codage", "codage", "codage (Qwen), prix bas"},
-	{"groq_raisonnement", "Groq Raisonnement", "raisonnement", "raisonnement profond (GPT-OSS 120B)"},
-}
-
 // pageEngine : rendu serveur de la page Engine — les compteurs
 // (M-COORD-ENGINE-10) et la liste des connecteurs avec leur état
 // d'activation réel (gateway.json), sans exposer de clé.
 func (g *gateway) pageEngine() pageRendue {
 	regime := g.regimeMoteurs()
 	fournisseurs := regime.fournisseurs()
+	// M-COORD-CONNECT-01 : le rendu crawler puise dans le catalogue
+	// source unique (connecteurs.json), comme /api/console/etat.
+	catalogue := g.regimeCatalogue()
 	var b strings.Builder
 	nRaisonnement, nCodage, nGeneraliste := 0, 0, 0
 	b.WriteString("<h1>Supervision des connecteurs IA</h1>")
-	total := len(connecteursRendus)
+	total := len(catalogue.Connecteurs)
 	fmtTotal := strconv.Itoa(total)
 	b.WriteString("<p>Les " + fmtTotal + " connecteurs (API LLM) du binôme COORD, classés par métier : ")
 	b.WriteString("raisonnement textuel, codage, généraliste.</p><ul>")
-	for _, c := range connecteursRendus {
-		f := fournisseurs[c.cle]
+	for _, c := range catalogue.Connecteurs {
+		f := fournisseurs[c.Cle]
 		actif := "non"
 		if f.Activer && strings.TrimSpace(f.CleAPI) != "" && strings.TrimSpace(f.CleAPI) != cleMoteurNonRenseignee {
 			actif = "oui"
 		}
-		switch c.typeFamille {
+		switch c.Type {
 		case "raisonnement":
 			nRaisonnement++
 		case "codage":
@@ -137,8 +120,8 @@ func (g *gateway) pageEngine() pageRendue {
 		default:
 			nGeneraliste++
 		}
-		b.WriteString("<li><strong>" + html.EscapeString(c.nom) + "</strong> — type : " +
-			html.EscapeString(c.typeFamille) + ", spécialité : " + html.EscapeString(c.specialite) +
+		b.WriteString("<li><strong>" + html.EscapeString(c.Nom) + "</strong> — type : " +
+			html.EscapeString(c.Type) + ", spécialité : " + html.EscapeString(c.Specialites["fr"]) +
 			", activée : " + actif + "</li>")
 	}
 	b.WriteString("</ul>")

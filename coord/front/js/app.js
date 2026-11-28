@@ -332,6 +332,9 @@ window.Coord = (function () {
 
   return {
     t: t, requete: requete, el: el, bouton: bouton, texte: texte,
+    /* M-COORD-CONNECT-01 : langue courante, pour lire la spécialité
+     * i18n envoyée par le catalogue serveur. */
+    langue: function () { return langue; },
     messageErreur: messageErreur, libelleEtat: libelleEtat, pastilleEtat: pastilleEtat,
     statutClient: statutClient, pastilleClient: pastilleClient, libelleStatutClient: libelleStatutClient,
     naviguer: naviguer, router: router, demarrer: demarrer,

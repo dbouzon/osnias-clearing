@@ -9,30 +9,21 @@
  * @lobehub/icons-static-svg 1.106.0 (MIT) — attribution conservée dans
  * assets/ et le pied de page de la console. */
 (function () {
-  var FOURNISSEURS = [
-    ["mistral", "Mistral Raisonnement Textuel", "mistral.ai", "raisonnement"],
-    ["mistral_codage", "Mistral Codage", "mistral.ai", "codage"],
-    ["anthropic", "Anthropic", "PBC · anthropic.com", "generaliste"],
-    ["openai", "OpenAI Raisonnement", "openai.com", "raisonnement"],
-    ["openai_codage", "OpenAI Codage", "openai.com", "codage"],
-    ["gemini", "Google Gemini", "AI Studio · google.com", "generaliste"],
-    ["deepseek", "DeepSeek Flash", "deepseek.com", "generaliste"],
-    ["deepseek_raisonnement", "DeepSeek Raisonnement", "deepseek.com", "raisonnement"],
-    ["deepseek_codage", "DeepSeek Codage", "deepseek.com", "codage"],
-    ["zai", "Z.AI", "z.ai", "codage"],
-    ["moonshot", "Moonshot Kimi", "moonshot.ai", "codage"],
-    ["groq", "Groq Codage", "groq.com", "codage"],
-    ["groq_raisonnement", "Groq Raisonnement", "groq.com", "raisonnement"]
-  ];
 
   /* M-COORD-ENGINE-10 (décision du pilote) : compteurs par type de
    * connecteur — total = raisonnement + codage + généraliste — et
-   * sélecteur de type filtrant les cartes. La période (historique
-   * 90 j) devient fixe : le sélecteur de période est retiré. */
-  function compterTypes() {
-    var n = { total: FOURNISSEURS.length, raisonnement: 0, codage: 0, generaliste: 0 };
-    FOURNISSEURS.forEach(function (f) { n[f[3]] += 1; });
+   * sélecteur de type filtrant les cartes. M-COORD-CONNECT-01 : les
+   * fiches (nom, site, type, spécialités) viennent du catalogue
+   * serveur (/api/console/etat), plus aucune copie côté front. */
+  function compterTypes(fournis) {
+    var n = { total: fournis.length, raisonnement: 0, codage: 0, generaliste: 0 };
+    fournis.forEach(function (c) { if (n[c.type] !== undefined) { n[c.type] += 1; } });
     return n;
+  }
+
+  function specialiteFiche(c) {
+    var lg = Coord.langue() || "fr";
+    return (c.specialites && (c.specialites[lg] || c.specialites.fr)) || "";
   }
 
   function badgeEtat(etat) {
@@ -160,7 +151,7 @@
     // M-COORD-ENGINE-08 : spécialité éditoriale de chaque fournisseur
     // (texte statique traduit, distinct des métriques réelles).
     corps.appendChild(ligne(Coord.t("console.specialite"),
-      Coord.t("console.specialite." + carte.fournisseur)));
+      specialiteFiche(carte) || "—"));
     corps.appendChild(ligne(Coord.t("console.modeleTeste"), carte.modele_teste || "—"));
     corps.appendChild(ligne(Coord.t("console.version"),
       versionRetournee(etat, carte) || Coord.t("console.versionNonCommuniquee")));
@@ -217,7 +208,7 @@
 
     /* M-COORD-ENGINE-10 : compteurs par type de connecteur et
      * sélecteur de type (à la place de la période). */
-    var compteurs = compterTypes();
+    var compteurs = compterTypes(etat.fournisseurs);
     var barreCompteur = document.createElement("div");
     barreCompteur.className = "console-barre";
     [["console.compteur.total", compteurs.total],
@@ -293,8 +284,6 @@
       if (rep.statut !== 200) { return; }
       etat = rep.donnees;
       grille.textContent = "";
-      var noms = {};
-      etat.fournisseurs.forEach(function (c) { noms[c.fournisseur] = c; });
       var charges = {};
       (etat.jetons_missions || []).forEach(function (a) { charges[a.moteur] = a; });
       /* M-COORD-API-PING-01 (décision du pilote) : classement par
@@ -302,20 +291,18 @@
        * fournisseurs sans ping en fin de liste, tri alphabétique
        * stable. Le badge de charge reste fondé sur la latence des
        * appels réels. */
-      var tries = FOURNISSEURS.slice().sort(function (a, b) {
-        var ca = noms[a[0]], cb = noms[b[0]];
-        var pa = ca && typeof ca.ping_ms === "number" && ca.ping_ms >= 0 ? ca.ping_ms : null;
-        var pb = cb && typeof cb.ping_ms === "number" && cb.ping_ms >= 0 ? cb.ping_ms : null;
-        if (pa === null && pb === null) { return a[0] < b[0] ? -1 : 1; }
+      var tries = etat.fournisseurs.slice().sort(function (a, b) {
+        var pa = typeof a.ping_ms === "number" && a.ping_ms >= 0 ? a.ping_ms : null;
+        var pb = typeof b.ping_ms === "number" && b.ping_ms >= 0 ? b.ping_ms : null;
+        if (pa === null && pb === null) { return a.fournisseur < b.fournisseur ? -1 : 1; }
         if (pa === null) { return 1; }
         if (pb === null) { return -1; }
         return pa - pb;
       });
-      tries.forEach(function (f) {
-        if (typeCourant !== "tous" && f[3] !== typeCourant) { return; }
-        var c = noms[f[0]] || { fournisseur: f[0], etat: "NON_CONFIGUREE" };
-        c.nom = f[1]; c.proprietaire = f[2];
-        grille.appendChild(carteFournisseur(etat, c, tester, charges[f[0]] || null));
+      tries.forEach(function (c) {
+        if (typeCourant !== "tous" && c.type !== typeCourant) { return; }
+        c.proprietaire = c.site;
+        grille.appendChild(carteFournisseur(etat, c, tester, charges[c.fournisseur] || null));
       });
       notice.textContent = Coord.t("console.origine") + " · " + Coord.t("console.actualisation") +
         " : " + etat.actualisation_utc;

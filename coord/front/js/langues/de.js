@@ -264,16 +264,6 @@ CoordLangues["de"] = {
   "console.pingServeur": "Server-Ping",
   "console.versionNonCommuniquee": "nicht mitgeteilt",
   "console.specialite": "Spezialität",
-  "console.specialite.mistral": "sprachliches Denken (Mistral Large)",
-  "console.specialite.anthropic": "Textqualität, langes Denken, Sicherheit",
-  "console.specialite.openai": "Spitzendenken (Sol-Familie)",
-  "console.specialite.gemini": "sehr langer Kontext, multimodal",
-  "console.specialite.deepseek": "schnell, minimale Kosten (Flash)",
-  "console.specialite.zai": "Agenten und Code, günstigster Preis",
-  "console.specialite.moonshot": "Code-Agenten, langer Kontext",
-  "console.specialite.groq": "Codieren (Qwen), niedrige Preise",
-  "console.specialite.groq_raisonnement": "tiefes Denken (GPT-OSS 120B)",
-  "console.specialite.openai_codage": "Codieren (GPT-5.3 Codex)",
   "console.compteur.total": "Konnektoren gesamt",
   "console.compteur.raisonnement": "Konnektoren: sprachliches Denken",
   "console.compteur.codage": "Konnektoren: Codieren",
@@ -282,8 +272,5 @@ CoordLangues["de"] = {
   "console.type.tous": "Alle Konnektoren",
   "console.type.raisonnement": "Konnektor: sprachliches Denken",
   "console.type.codage": "Konnektor: Codieren",
-  "console.type.generaliste": "Konnektor: Generalist",
-  "console.specialite.mistral_codage": "Codieren (Codestral)",
-  "console.specialite.deepseek_raisonnement": "Denken und Mathematik (V4 Pro)",
-  "console.specialite.deepseek_codage": "Codieren (Flash)"
+  "console.type.generaliste": "Konnektor: Generalist"
 };
