@@ -30,6 +30,18 @@
     carte.appendChild(Coord.bouton("ui.nouvelleMission", function () {
       Coord.naviguer("/creation");
     }, "principal"));
+    /* M-COORD-FGH-01 (§2.1) : bouton repo GitHub, affiché seulement
+     * si le partage est actif côté serveur (fail-closed). */
+    (async function () {
+      try {
+        const etat = await Coord.requete("GET", "/api/github/partage");
+        if (etat.statut === 200 && etat.donnees && etat.donnees.activer === true) {
+          carte.appendChild(Coord.bouton(
+            etat.donnees.partage ? "github.voirRepo" : "github.connecterRepo",
+            function () { Coord.naviguer("/github"); }));
+        }
+      } catch (e) { /* fail-closed : pas de bouton */ }
+    })();
     contenu.appendChild(carte);
   }
   Coord.ecrans.accueil = afficher;
