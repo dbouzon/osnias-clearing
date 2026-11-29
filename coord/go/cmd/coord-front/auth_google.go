@@ -86,6 +86,18 @@ type utilisateur struct {
 	DriveRefresh string    `json:"drive_refresh,omitempty"` // jamais envoyé au front
 	GitHubToken  string    `json:"github_token,omitempty"`  // jamais envoyé au front
 	GitHubLogin  string    `json:"github_login,omitempty"`
+	// M-COORD-AUTH-02 : partage du repo de travail via token
+	// fine-grained. Token CHIFFRÉ AES-256-GCM au repos (clé dans
+	// gateway.json privé) ; ces champs ne sont jamais sérialisés
+	// vers le navigateur (apiMoi n'expose que des champs explicites).
+	GitHubPartChiffre  string `json:"github_part_chiffre,omitempty"`
+	GitHubPartRepo     string `json:"github_part_repo,omitempty"`
+	GitHubPartLogin    string `json:"github_part_login,omitempty"`
+	GitHubPartExpire   string `json:"github_part_expire,omitempty"`   // YYYY-MM-DD
+	GitHubPartBranche  string `json:"github_part_branche,omitempty"`  // branche de mission
+	GitHubPartSHA      string `json:"github_part_sha,omitempty"`      // dernière tête connue
+	GitHubPartPR       int    `json:"github_part_pr,omitempty"`       // PR de mission
+	GitHubPartReprises int    `json:"github_part_reprises,omitempty"` // branches de reprise
 	// M-COORD-API-STATUS-01 : drapeau pilote/administrateur (fail-closed :
 	// aucun drapeau = aucune habilitation console). Renseigné par le
 	// pilote dans utilisateurs.json, jamais par le front.

@@ -52,6 +52,11 @@ type githubConf struct {
 	ClientID     string `json:"client_id"`
 	ClientSecret string `json:"client_secret"`
 	Redirect     string `json:"redirect"`
+	// M-COORD-AUTH-02 : clé de chiffrement AES-256 (base64, 32 octets)
+	// des tokens de partage fine-grained. Config privée, jamais dans
+	// le repo. Fail-closed : sans cette clé, les routes de partage
+	// répondent 503.
+	Cle string `json:"cle_chiffrement"`
 }
 
 func (gc githubConf) redirectURL() string {

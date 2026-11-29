@@ -198,6 +198,13 @@ func (g *gateway) routes() http.Handler {
 	mux.HandleFunc("GET /api/auth/github/callback", g.authGithubCallback)
 	mux.HandleFunc("GET /api/github/repos", g.githubRepos)
 	mux.HandleFunc("POST /api/github/structure", g.githubStructure)
+	// M-COORD-AUTH-02 : partage du repo de travail via token
+	// fine-grained (missions en PR, un répertoire par mission).
+	mux.HandleFunc("GET /api/github/partage", g.githubPartageEtat)
+	mux.HandleFunc("POST /api/github/partage", g.githubPartagePoser)
+	mux.HandleFunc("DELETE /api/github/partage", g.githubPartageSupprimer)
+	mux.HandleFunc("POST /api/github/mission", g.githubMissionCreer)
+	mux.HandleFunc("POST /api/github/pousser", g.githubPousser)
 	mux.HandleFunc("POST /api/connexion", g.connexion)
 	mux.HandleFunc("POST /api/deconnexion", g.deconnexion)
 	mux.HandleFunc("GET /api/session", g.infoSession)
