@@ -242,6 +242,9 @@ window.Coord = (function () {
       return;
     }
     if (h === "/creation") { Coord.colonneMissions.masquer(); await ecrans.creation(effacer()); return; }
+    /* M-COORD-FGH-01 : onboarding du repo GitHub du client (partage
+     * fine-grained, carte d'état, lancement de mission GitHub). */
+    if (h === "/github") { Coord.colonneMissions.masquer(); await ecrans.github(effacer()); return; }
     /* M-COORD-API-STATUS-01 : console de supervision (admin serveur). */
     if (h === "/console") { Coord.colonneMissions.masquer(); await ecrans.console(effacer()); return; }
     /* M-COORD-ENGINE-01 : /engine = alias du bouton Engine ; la console

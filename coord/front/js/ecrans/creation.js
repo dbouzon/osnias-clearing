@@ -145,6 +145,12 @@
     carte.appendChild(blocGithub);
     chargerGithub = function () {
       blocGithub.textContent = "";
+      /* M-COORD-FGH-01 (§2.1) : accès à l'écran du partage GitHub
+       * (onboarding, carte d'état, missions GitHub), toujours
+       * visible dans le bloc source GitHub. */
+      blocGithub.appendChild(Coord.bouton("github.acces", function () {
+        Coord.naviguer("/github");
+      }, "discret"));
       if (!githubConnecte) {
         const b = document.createElement("a");
         b.className = "bouton principal";
