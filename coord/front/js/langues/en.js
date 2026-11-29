@@ -2,6 +2,15 @@
 // Imposed format (TestLanguesParite): CoordLangues["en"] = { strict JSON };
 CoordLangues["en"] = {
 
+  "connexion.guide.titre": "Your first 5 minutes on COORD",
+  "connexion.guide.intro": "COORD runs your missions and delivers into YOUR space: your Google Drive or your GitHub repository. One AI executes, an independent critic reviews, you decide.",
+  "connexion.guide.etape1": "Sign in above with your Google or GitHub account.",
+  "connexion.guide.etape2": "Connect your workspace: the \"Connect my GitHub repo\" button on the home page (GitHub token, built-in guide) or your Drive folder.",
+  "connexion.guide.etape3": "Start a mission: plan, critique, reception, then delivery by pull request (GitHub) or into your folder (Drive). Merging is always your decision.",
+  "connexion.guide.lienTokens": "Prepare my GitHub token",
+  "connexion.guide.lienPresentation": "How it works",
+  "connexion.guide.securite": "Your tokens are encrypted on receipt and never displayed; your data stays in your own space only.",
+
   "github.titre": "My GitHub repo",
   "github.desactive": "GitHub sharing is not enabled on this service.",
   "github.guideTitre": "Prepare your token (2 minutes)",
