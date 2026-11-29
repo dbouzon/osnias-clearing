@@ -2,6 +2,15 @@
 // 规定格式（TestLanguesParite）：CoordLangues["zh"] = { 严格 JSON };
 CoordLangues["zh"] = {
 
+  "connexion.guide.titre": "您在 COORD 的最初 5 分钟",
+  "connexion.guide.intro": "COORD 为您执行任务，并交付到您自己的空间：您的 Google Drive 或您的 GitHub 仓库。一个 AI 执行，一位独立评审复核，由您决定。",
+  "connexion.guide.etape1": "使用您的 Google 或 GitHub 账户在上方登录。",
+  "connexion.guide.etape2": "连接您的工作空间：首页的「连接我的 GitHub 仓库」按钮（GitHub 令牌，内置指南），或您的 Drive 文件夹。",
+  "connexion.guide.etape3": "启动任务：计划、评审、验收，然后通过 pull request（GitHub）或您的文件夹（Drive）交付。合并始终由您决定。",
+  "connexion.guide.lienTokens": "准备我的 GitHub 令牌",
+  "connexion.guide.lienPresentation": "运行方式",
+  "connexion.guide.securite": "您的令牌在收到时即加密，绝不显示；您的数据只保留在您自己的空间中。",
+
   "github.titre": "我的 GitHub 仓库",
   "github.desactive": "此服务未启用 GitHub 共享。",
   "github.guideTitre": "准备您的令牌（2 分钟）",

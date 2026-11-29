@@ -2,6 +2,15 @@
 // Vorgeschriebenes Format (TestLanguesParite): CoordLangues["de"] = { striktes JSON };
 CoordLangues["de"] = {
 
+  "connexion.guide.titre": "Ihre ersten 5 Minuten mit COORD",
+  "connexion.guide.intro": "COORD führt Ihre Missionen aus und liefert in IHREN Bereich: Ihr Google Drive oder Ihr GitHub-Repo. Eine IA führt aus, ein unabhängiger Kritiker prüft, Sie entscheiden.",
+  "connexion.guide.etape1": "Melden Sie sich oben mit Ihrem Google- oder GitHub-Konto an.",
+  "connexion.guide.etape2": "Verbinden Sie Ihren Arbeitsbereich: die Schaltfläche „Mein GitHub-Repo verbinden“ auf der Startseite (GitHub-Token, integrierte Anleitung) oder Ihr Drive-Ordner.",
+  "connexion.guide.etape3": "Starten Sie eine Mission: Plan, Kritik, Empfang, dann Lieferung per Pull Request (GitHub) oder in Ihren Ordner (Drive). Das Zusammenführen bleibt immer Ihre Entscheidung.",
+  "connexion.guide.lienTokens": "Mein GitHub-Token vorbereiten",
+  "connexion.guide.lienPresentation": "So funktioniert es",
+  "connexion.guide.securite": "Ihre Tokens werden beim Empfang verschlüsselt und nie angezeigt; Ihre Daten bleiben ausschließlich in Ihrem Bereich.",
+
   "github.titre": "Mein GitHub-Repo",
   "github.desactive": "Die GitHub-Freigabe ist in diesem Dienst nicht aktiviert.",
   "github.guideTitre": "Token vorbereiten (2 Minuten)",
